@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_blank">
+  <meta charset="utf-8">
+  <style>
+    :root { --bg:#f5f5f7; --card:#fff; --txt:#1d1d1f; --sub:#6e6e73; --acc:#0a84ff; --pos:#1f9d55; --neg:#d0342c; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#000; --card:#1c1c1e; --txt:#f5f5f7; --sub:#98989d; --pos:#30d158; --neg:#ff453a; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:16px; font:16px -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--txt); }
+    h1 { font-size:22px; margin:4px 0 12px; }
+    form { background:var(--card); border-radius:12px; padding:12px; display:grid; gap:8px; grid-template-columns:1fr 1fr; }
+    label { font-size:12px; color:var(--sub); display:flex; flex-direction:column; gap:4px; }
+    input, select, button { font:inherit; padding:10px; border-radius:8px; border:1px solid #8884; background:transparent; color:inherit; width:100%; }
+    .full { grid-column:1 / -1; }
+    button { background:var(--acc); color:#fff; border:none; font-weight:600; }
+    #resumo { color:var(--sub); font-size:14px; margin:12px 4px; }
+    .item { background:var(--card); border-radius:12px; padding:12px; margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; text-decoration:none; color:inherit; }
+    .pessoa { font-weight:600; }
+    .meta { font-size:13px; color:var(--sub); margin-top:2px; }
+    .valor { font-weight:700; white-space:nowrap; }
+    .Recebi .valor { color:var(--pos); }
+    .Paguei .valor { color:var(--neg); }
+  </style>
+</head>
+<body>
+  <h1>🧾 Comprovantes</h1>
+
+  <form id="f">
+    <input type="hidden" id="token" value="<?= token ?>">
+    <label class="full">Buscar (nome, categoria, descrição, texto do comprovante)
+      <input id="texto" type="search" placeholder="ex: aluguel, joão, 150" value="<?= q ?>">
+    </label>
+    <label>De <input id="de" type="date"></label>
+    <label>Até <input id="ate" type="date"></label>
+    <label>Valor mín. <input id="min" inputmode="decimal" placeholder="0,00"></label>
+    <label>Valor máx. <input id="max" inputmode="decimal" placeholder="0,00"></label>
+    <label>Categoria
+      <select id="categoria">
+        <option value="">Todas</option>
+        <? for (var i = 0; i < categorias.length; i++) { ?>
+          <option><?= categorias[i] ?></option>
+        <? } ?>
+      </select>
+    </label>
+    <label>Tipo
+      <select id="tipo">
+        <option value="">Todos</option>
+        <option>Paguei</option>
+        <option>Recebi</option>
+      </select>
+    </label>
+    <button class="full" type="submit">Buscar</button>
+  </form>
+
+  <div id="resumo"></div>
+  <div id="lista"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const brl = (v) => v == null ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function render(itens) {
+      const total = itens.reduce((s, i) => s + (i.valor || 0) * (i.tipo === 'Recebi' ? 1 : -1), 0);
+      $('resumo').textContent = itens.length + ' comprovante(s) · saldo ' + brl(total);
+      const lista = $('lista');
+      lista.replaceChildren();
+      itens.forEach((i) => {
+        const a = document.createElement('a');
+        a.className = 'item ' + (i.tipo || '');
+        a.href = i.link;
+        const esq = document.createElement('div');
+        const p = document.createElement('div'); p.className = 'pessoa'; p.textContent = i.pessoa || '(sem nome)';
+        const m = document.createElement('div'); m.className = 'meta';
+        m.textContent = [i.data, i.categoria, i.descricao].filter(Boolean).join(' · ');
+        esq.append(p, m);
+        const v = document.createElement('div'); v.className = 'valor'; v.textContent = brl(i.valor);
+        a.append(esq, v);
+        lista.append(a);
+      });
+    }
+
+    function buscar(ev) {
+      if (ev) ev.preventDefault();
+      $('resumo').textContent = 'Buscando…';
+      const filtros = {
+        texto: $('texto').value, de: $('de').value, ate: $('ate').value,
+        min: $('min').value, max: $('max').value,
+        categoria: $('categoria').value, tipo: $('tipo').value,
+      };
+      google.script.run
+        .withSuccessHandler(render)
+        .withFailureHandler((e) => { $('resumo').textContent = 'Erro: ' + e.message; })
+        .buscar($('token').value, filtros);
+    }
+
+    $('f').addEventListener('submit', buscar);
+    buscar();
+  </script>
+</body>
+</html>
