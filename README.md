@@ -1,5 +1,7 @@
 # 🧾 Gerenciador de Comprovantes para iPhone
 
+> **⚡ Versão pronta para usar:** [Cofre de Comprovantes](https://claude.ai/artifact/VFobBnWamiERVR8ezXjutQ), um app web que já funciona, sem nenhuma configuração. A IA lê o comprovante e os dados ficam salvos na sua conta claude.ai. O código está em [`app/comprovantes.html`](app/comprovantes.html). O guia abaixo (Atalhos + Google) é a alternativa para quem quer os dados no Google Drive.
+
 Fluxo: você abre um comprovante (PDF ou imagem) no WhatsApp, no app do banco ou no e-mail → toca em **Compartilhar** → **Salvar Comprovante**. O iPhone lê o texto do comprovante e sugere valor e data. Você confirma, escolhe a categoria, e o arquivo vai para o **Google Drive** com uma linha registrada no **Google Sheets**. Para encontrar depois, você usa uma **página de busca** salva na Tela de Início.
 
 ---
