@@ -1,6 +1,6 @@
 # 🧾 Gerenciador de Comprovantes para iPhone
 
-> **🎲 Novo:** [Portal de Sorteio](https://claude.ai/artifact/YDe4Gz9UrH6xs3WdLsW7W9), cadastro de nomes e posições com sorteio eletrônico. Código em [`app/sorteio.html`](app/sorteio.html).
+> **🎲 Novo:** [Portal de Sorteio](https://claude.ai/artifact/YDe4Gz9UrH6xs3WdLsW7W9), cadastro de nomes e posições com sorteio oficial verificável (impressão digital anunciada antes, contribuição do público e conferência independente). Código em [`app/sorteio.html`](app/sorteio.html); verificador em [`app/verificar_sorteio.py`](app/verificar_sorteio.py).
 
 > **⚡ Versão pronta para usar:** [Cofre de Comprovantes](https://claude.ai/artifact/VFobBnWamiERVR8ezXjutQ), um app web que já funciona, sem nenhuma configuração. A IA lê o comprovante e os dados ficam salvos na sua conta claude.ai. O código está em [`app/comprovantes.html`](app/comprovantes.html). O guia abaixo (Atalhos + Google) é a alternativa para quem quer os dados no Google Drive.
 

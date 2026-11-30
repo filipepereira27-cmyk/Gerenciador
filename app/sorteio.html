@@ -34,6 +34,7 @@
     --danger: #ff8a80; --ok: #5fd08f; color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { background: var(--bg); }
   body {
     color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.45;
@@ -118,6 +119,25 @@
   .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); }
   .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
   @media (prefers-reduced-motion: reduce) { .ball.spin, .res.fresh { animation: none; } }
+  .chip { display: inline-block; font: 700 11px var(--font-ui); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); white-space: nowrap; }
+  .chip.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .chip.lock { background: color-mix(in srgb, var(--ball) 22%, transparent); color: var(--ink); }
+  .chip.off { background: var(--bg); color: var(--muted); }
+  .stage .chip { background: var(--ball); color: var(--ball-ink); }
+  .stage .chip.test { background: transparent; color: var(--bg); border: 1px dashed color-mix(in srgb, var(--bg) 50%, transparent); }
+  .stagehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lockbox { display: grid; gap: 12px; }
+  .lockbox p { margin: 0; font-size: 14px; color: color-mix(in srgb, var(--bg) 82%, transparent); }
+  .fp { font: 500 13px var(--font-num); overflow-wrap: anywhere; background: color-mix(in srgb, var(--bg) 10%, transparent); border-radius: 8px; padding: 8px 10px; color: var(--bg); }
+  .stage input[type=text] { background: color-mix(in srgb, var(--bg) 8%, transparent); color: var(--bg); border-color: color-mix(in srgb, var(--bg) 25%, transparent); }
+  .stage .flabel { font-size: 13px; font-weight: 600; }
+  .banner { font-size: 13px; padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--line); color: var(--muted); }
+  .check { font-size: 13px; display: grid; gap: 3px; margin-top: 8px; }
+  .check .good { color: var(--ok); } .check .bad { color: var(--danger); }
+  input:disabled, .btn:disabled { cursor: not-allowed; }
+  .howto { font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+  .howto ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+  .howto code { font-family: var(--font-num); font-size: 12px; }
 </style>
 
 <div class="wrap">
@@ -136,10 +156,11 @@
         <button role="tab" id="tabNomes" aria-selected="true">Nomes <span class="count" id="cNomes">0</span></button>
         <button role="tab" id="tabPos" aria-selected="false">Posições <span class="count" id="cPos">0</span></button>
       </div>
+      <p class="banner" id="lockedNote" hidden></p>
 
       <form class="row" id="addForm" autocomplete="off">
-        <input type="text" id="addInput" placeholder="Nome do participante" aria-label="Novo item">
-        <button class="btn primary" type="submit">Adicionar</button>
+        <input type="text" id="addInput" maxlength="120" placeholder="Nome do participante" aria-label="Novo item">
+        <button class="btn primary" type="submit" id="addBtn">Adicionar</button>
       </form>
 
       <details id="bulk">
@@ -166,28 +187,56 @@
 
     <section class="panel" style="padding:0;border:0;background:transparent" aria-labelledby="sorTitle">
       <div class="stage">
-        <div class="label" id="sorTitle">Sorteio eletrônico</div>
+        <div class="stagehead">
+          <div class="label" id="sorTitle">Sorteio eletrônico</div>
+          <span class="chip" id="modeChip" hidden></span>
+        </div>
         <div class="ballrow">
           <div class="ball" id="ball">?</div>
-          <div class="now">
+          <div class="now" aria-live="polite">
             <div class="pos" id="nowPos">Aguardando</div>
             <div class="name" id="nowName">Pronto para sortear</div>
           </div>
         </div>
-        <div class="opts">
+
+        <div class="opts" id="optsRow">
           <label><input type="checkbox" id="optAnim" checked> Revelar uma posição por vez</label>
-          <label><input type="checkbox" id="optSave" checked> Salvar no histórico</label>
         </div>
-        <p class="warn" id="warn" hidden></p>
-        <div class="row">
-          <button class="btn primary" type="button" id="drawBtn">Sortear</button>
+
+        <div id="idlePanel" style="display:grid;gap:14px">
+          <p class="warn" id="warn" hidden></p>
+          <div class="row">
+            <button class="btn primary" type="button" id="prepBtn">Preparar sorteio oficial</button>
+            <button class="btn" type="button" id="testBtn">Sorteio de teste</button>
+          </div>
+        </div>
+
+        <div id="lockPanel" class="lockbox" hidden>
+          <p>As listas estão travadas. <strong>Anuncie o código e a impressão digital abaixo antes de sortear.</strong> Depois do sorteio, qualquer pessoa pode conferir que o resultado saiu dessa impressão digital e não foi trocado.</p>
+          <div class="fp" id="lkFp"></div>
+          <div class="row">
+            <button class="btn" type="button" id="lkCopy">Copiar código e impressão digital</button>
+          </div>
+          <label class="flabel" for="publico">Contribuição do público (opcional)</label>
+          <input type="text" id="publico" maxlength="200" placeholder="Ex.: resultado da Loteria Federal ou uma palavra dita pela plateia">
+          <p>Ela entra no cálculo. Como é definida na hora, nem quem organiza consegue prever o resultado.</p>
+          <p class="warn" id="lkWarn" hidden></p>
+          <div class="row">
+            <button class="btn primary" type="button" id="officialBtn">Sortear oficialmente</button>
+            <div class="confirm" id="cancelBox"><button class="btn" type="button" id="cancelBtn">Cancelar sorteio</button></div>
+          </div>
+        </div>
+
+        <div class="row" id="runPanel" hidden>
           <button class="btn" type="button" id="skipBtn" hidden>Mostrar tudo</button>
           <button class="btn" type="button" id="copyBtn" hidden>Copiar resultado</button>
+          <button class="btn" type="button" id="backBtn" hidden>Novo sorteio</button>
         </div>
       </div>
 
       <div class="panel" style="margin-top:14px">
         <h2>Resultado</h2>
+        <p class="banner" id="testBanner" hidden>Sorteio de teste. Não vale como resultado e não fica no histórico.</p>
         <div class="results" id="results"></div>
         <div class="meta" id="meta" hidden></div>
       </div>
@@ -195,11 +244,18 @@
   </div>
 
   <section class="panel" aria-labelledby="hTitle">
-    <div class="row" style="justify-content:space-between;align-items:center">
-      <h2 id="hTitle">Histórico de sorteios</h2>
-      <div class="confirm" id="hClearBox"><button class="btn ghost danger" type="button" id="hClearBtn">Apagar histórico</button></div>
-    </div>
+    <h2 id="hTitle">Histórico de sorteios oficiais</h2>
+    <p class="hint">Todo sorteio oficial fica registrado aqui, inclusive os cancelados. O histórico não pode ser apagado pelo portal.</p>
     <div class="hist" id="hist"></div>
+    <details class="howto">
+      <summary>Como conferir um sorteio por conta própria</summary>
+      <ol>
+        <li>Toque em <strong>Copiar dados de verificação</strong> no sorteio desejado e salve o texto num arquivo, por exemplo <code>sorteio.json</code>.</li>
+        <li>Rode o verificador independente: <code>python3 verificar_sorteio.py sorteio.json</code> (arquivo <code>app/verificar_sorteio.py</code> do repositório).</li>
+        <li>Ele refaz toda a conta e diz se a chave bate com a impressão digital anunciada e se o resultado é o mesmo.</li>
+      </ol>
+      <p style="margin:0">A conta: impressão digital = SHA-256(chave). Semente = SHA-256(chave | contribuição | SHA-256 das listas). A semente gera números pelo SHA-256 em sequência, e a lista de nomes é embaralhada pelo método Fisher-Yates.</p>
+    </details>
   </section>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -207,56 +263,185 @@
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
+  const MAXLEN = 120, MAXITEMS = 1000;
   const EXEMPLO = {
     nomes: ["Ana Souza", "Bruno Lima", "Carla Mendes", "Diego Rocha", "Elisa Prado", "Fábio Nunes"],
-    posicoes: ["1º lugar", "2º lugar", "3º lugar", "4º lugar", "5º lugar", "6º lugar"],
-    exemplo: true
+    posicoes: ["1º lugar", "2º lugar", "3º lugar", "4º lugar", "5º lugar", "6º lugar"]
   };
-  let state = { nomes: [], posicoes: [], exemplo: false };
-  let hist = [];
-  let tab = "nomes";
-  let db = null, stateRef = null, histCol = null, canWrite = true;
-  let lastResult = null, revealTimer = null;
 
-  // ---------- armazenamento ----------
+  // ================= motor do sorteio (SHA-256 + Fisher-Yates) =================
+  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const ror = (x, n) => (x >>> n) | (x << (32 - n));
+  function sha256(msg) {
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const l = msg.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n);
+    m.set(msg); m[l] = 0x80;
+    const dv = new DataView(m.buffer);
+    dv.setUint32(n - 4, (l * 8) >>> 0); dv.setUint32(n - 8, Math.floor(l / 0x20000000));
+    const w = new Uint32Array(64);
+    for (let o = 0; o < n; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        w[i] = (w[i - 16] + (ror(a, 7) ^ ror(a, 18) ^ (a >>> 3)) + w[i - 7] + (ror(b, 17) ^ ror(b, 19) ^ (b >>> 10))) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+        const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    const out = new Uint8Array(32), ov = new DataView(out.buffer);
+    H.forEach((v, i) => ov.setUint32(i * 4, v));
+    return out;
+  }
+  const enc = new TextEncoder();
+  const toHex = (b) => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  const hashHex = (s) => toHex(sha256(enc.encode(s)));
+  function listText(nomes, posicoes) {
+    return "NOMES:" + nomes.length + "\n" + nomes.join("\n") + "\nPOSICOES:" + posicoes.length + "\n" + posicoes.join("\n");
+  }
+  function newSecret() { const b = new Uint8Array(32); crypto.getRandomValues(b); return toHex(b); }
+  function computeDraw(nomes, posicoes, segredo, publico) {
+    const listHash = hashHex(listText(nomes, posicoes));
+    const semente = hashHex(segredo + "|" + publico + "|" + listHash);
+    let k = 0, buf = null, p = 32;
+    const u32 = () => {
+      if (p >= 32) { buf = sha256(enc.encode(semente + ":" + k)); k++; p = 0; }
+      const v = ((buf[p] << 24) | (buf[p + 1] << 16) | (buf[p + 2] << 8) | buf[p + 3]) >>> 0; p += 4; return v;
+    };
+    const randInt = (max) => { const lim = Math.floor(4294967296 / max) * max; let x; do { x = u32(); } while (x >= lim); return x % max; };
+    const a = nomes.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return { listHash, semente, pares: posicoes.map((pos, i) => ({ posicao: pos, nome: i < a.length ? a[i] : null })), sobra: a.slice(posicoes.length) };
+  }
+  function verify(s) {
+    const out = [];
+    const lh = hashHex(listText(s.nomes, s.posicoes));
+    out.push([lh === s.listHash, "Listas iguais às travadas antes do sorteio"]);
+    const cm = hashHex(s.segredo || "");
+    out.push([cm === s.compromisso, "Chave revelada corresponde à impressão digital anunciada"]);
+    out.push([s.compromisso.slice(0, 8).toUpperCase() === s.codigo, "Código do sorteio corresponde à impressão digital"]);
+    const r = computeDraw(s.nomes, s.posicoes, s.segredo || "", s.publico || "");
+    out.push([JSON.stringify(r.pares) === JSON.stringify(s.pares) && JSON.stringify(r.sobra) === JSON.stringify(s.sobra || []), "Resultado recalculado é idêntico ao registrado"]);
+    return out;
+  }
+
+  // ================= dados =================
+  let items = { nomes: [], posicoes: [] };   // {id, texto, ordem}
+  let sorteios = [];                          // registros oficiais
+  let tab = "nomes";
+  let db = null, uid = null, canWrite = true, online = false;
+  const secrets = {};
+  let running = null;      // {codigo|null, teste}
+  let lastResult = null, revealTimer = null, busy = false;
+
   function local(key, val) {
     try {
       if (val === undefined) return JSON.parse(localStorage.getItem(key) || "null");
       localStorage.setItem(key, JSON.stringify(val));
     } catch (e) { return null; }
   }
+  const saveLocal = () => { if (!online) { local("sorteio.v2.items", items); local("sorteio.v2.sorteios", sorteios); } };
   function setSync(on, txt) { $("sync").classList.toggle("on", on); $("syncTxt").textContent = txt; }
+  const isExample = () => !items.nomes.length && !items.posicoes.length && !sorteios.length;
+  const texts = (kind) => isExample() ? EXEMPLO[kind] : items[kind].map(x => x.texto);
+  const activeLock = () => sorteios.find(s => s.status === "travado") || null;
+  const newId = () => toHex(crypto.getRandomValues(new Uint8Array(10)));
 
-  let saveTimer = null, saving = false, pendingSave = false;
-  function persist() {
-    local("sorteio.state", state);
-    if (!stateRef || !canWrite) return;
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(doSave, 500);
+  async function retry(fn) {
+    for (let t = 0; ; t++) {
+      try { return await fn(); }
+      catch (e) {
+        if (t < 4 && e && (e.code === "resource_exhausted" || e.code === "unavailable")) { await new Promise(r => setTimeout(r, 400 * (t + 1) + Math.random() * 300)); continue; }
+        throw e;
+      }
+    }
   }
-  async function doSave() {
-    if (saving) { pendingSave = true; return; }
-    saving = true;
-    try { await stateRef.set({ nomes: state.nomes, posicoes: state.posicoes, exemplo: !!state.exemplo, atualizado: new Date().toISOString() }); setSync(true, "Salvo na sua conta"); }
-    catch (e) { handleWriteErr(e); }
-    saving = false;
-    if (pendingSave) { pendingSave = false; doSave(); }
+  async function pool(tasks, onProg) {
+    let i = 0, done = 0;
+    const worker = async () => { while (i < tasks.length) { const t = tasks[i++]; await retry(t); done++; if (onProg) onProg(done); } };
+    await Promise.all(Array.from({ length: Math.min(4, tasks.length) }, worker));
   }
   function handleWriteErr(e) {
-    if (e && e.code === "invalid_argument") { canWrite = false; setSync(false, "Somente leitura"); }
-    else if (e && e.code === "quota_exceeded") { toast("Limite de armazenamento atingido. Apague sorteios antigos do histórico."); }
-    else setSync(false, "Não foi possível salvar agora");
+    if (e && e.code === "invalid_argument") { canWrite = false; setSync(false, "Somente leitura"); toast("Você não tem permissão para alterar este portal."); }
+    else if (e && e.code === "quota_exceeded") toast("Limite de armazenamento atingido.");
+    else toast("Não foi possível salvar agora. Tente de novo.");
+    render();
   }
 
-  // ---------- render cadastro ----------
+  // Cada nome e cada posição é um registro separado: dois aparelhos editando ao mesmo tempo não se sobrescrevem.
+  async function addItems(kind, list) {
+    const arr = items[kind], seen = new Set(arr.map(x => x.texto.toLowerCase()));
+    let dup = 0, long = 0; const novos = [];
+    const base = Date.now() * 1000;
+    list.map(s => s.trim()).filter(Boolean).forEach(s => {
+      if (s.length > MAXLEN) { long++; return; }
+      if (seen.has(s.toLowerCase())) { dup++; return; }
+      seen.add(s.toLowerCase());
+      novos.push({ id: newId(), texto: s, ordem: base + novos.length });
+    });
+    const room = MAXITEMS - arr.length;
+    const cut = Math.max(0, novos.length - room); novos.length = Math.min(novos.length, room);
+    const msgs = [];
+    if (dup) msgs.push(dup + " repetido(s) ignorado(s)");
+    if (long) msgs.push(long + " com mais de " + MAXLEN + " caracteres não entrou(aram)");
+    if (cut) msgs.push(cut + " além do limite de " + MAXITEMS + " não entrou(aram)");
+    if (!novos.length) { if (msgs.length) toast(msgs.join(" · ")); return; }
+    if (!online) { arr.push(...novos); saveLocal(); render(); if (msgs.length) toast(msgs.join(" · ")); return; }
+    busy = true; render();
+    try {
+      await pool(novos.map(n => () => db.collection(kind).doc(n.id).set({ texto: n.texto, ordem: n.ordem })),
+        (d) => { if (novos.length > 10) setSync(true, "Salvando " + d + "/" + novos.length); });
+      setSync(true, "Salvo na sua conta");
+      if (msgs.length) toast(msgs.join(" · ")); else if (novos.length > 1) toast(novos.length + " itens adicionados");
+    } catch (e) { handleWriteErr(e); }
+    busy = false; render();
+  }
+  async function removeItems(kind, ids) {
+    if (!online) { items[kind] = items[kind].filter(x => !ids.includes(x.id)); saveLocal(); render(); return; }
+    busy = true; render();
+    try { await pool(ids.map(id => () => db.collection(kind).doc(id).delete()), (d) => { if (ids.length > 10) setSync(true, "Apagando " + d + "/" + ids.length); }); setSync(true, "Salvo na sua conta"); }
+    catch (e) { handleWriteErr(e); }
+    busy = false; render();
+  }
+  async function putSorteio(doc) {
+    if (!online) {
+      const i = sorteios.findIndex(s => s.codigo === doc.codigo);
+      if (i >= 0) sorteios[i] = doc; else sorteios.unshift(doc);
+      saveLocal(); return;
+    }
+    await retry(() => db.doc("sorteios/" + doc.codigo).set(doc));
+  }
+  async function putSecret(codigo, segredo) {
+    secrets[codigo] = segredo;
+    local("sorteio.chave." + codigo, segredo);
+    if (online && uid) await retry(() => db.doc("data/users/" + uid + "/" + codigo).set({ segredo }));
+  }
+  async function getSecret(codigo) {
+    if (secrets[codigo]) return secrets[codigo];
+    const l = local("sorteio.chave." + codigo); if (l) return l;
+    if (online && uid) { try { const s = await db.doc("data/users/" + uid + "/" + codigo).get(); if (s.exists) return s.data().segredo; } catch (e) {} }
+    return null;
+  }
+
+  // ================= cadastro =================
   function render() {
-    const arr = tab === "nomes" ? state.nomes : state.posicoes;
+    const lock = activeLock(), ex = isExample();
+    const locked = !!lock || !!running || busy || !canWrite;
+    const kind = tab, arr = ex ? EXEMPLO[kind].map((t, i) => ({ id: "ex" + i, texto: t })) : items[kind];
     $("tabNomes").setAttribute("aria-selected", tab === "nomes");
     $("tabPos").setAttribute("aria-selected", tab === "posicoes");
-    $("cNomes").textContent = state.nomes.length;
-    $("cPos").textContent = state.posicoes.length;
+    $("cNomes").textContent = texts("nomes").length;
+    $("cPos").textContent = texts("posicoes").length;
     $("addInput").placeholder = tab === "nomes" ? "Nome do participante" : "Posição (ex.: 1º lugar, Mesa 4, Vaga A)";
     $("posTools").hidden = tab !== "posicoes";
+    ["addInput", "addBtn", "bulkInput", "bulkBtn", "autoN", "autoBtn", "clearBtn"].forEach(id => $(id).disabled = locked);
+    $("lockedNote").hidden = !lock;
+    if (lock) $("lockedNote").textContent = "Listas travadas para o sorteio #" + lock.codigo + ". Sorteie ou cancele para voltar a editar.";
     const ul = $("list"); ul.textContent = "";
     if (!arr.length) {
       const li = document.createElement("li"); li.className = "empty"; li.style.display = "block";
@@ -266,55 +451,96 @@
     arr.forEach((v, i) => {
       const li = document.createElement("li");
       const n = document.createElement("span"); n.className = "n"; n.textContent = (i + 1) + ".";
-      const t = document.createElement("span"); t.className = "t"; t.textContent = v;
-      const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×";
-      x.setAttribute("aria-label", "Remover " + v);
-      x.onclick = () => { clearExample(); arr.splice(i, 1); persist(); render(); };
-      li.append(n, t, x); ul.appendChild(li);
+      const t = document.createElement("span"); t.className = "t"; t.textContent = v.texto;
+      li.append(n, t);
+      if (!ex) {
+        const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.textContent = "×";
+        x.setAttribute("aria-label", "Remover " + v.texto); x.disabled = locked;
+        x.onclick = () => removeItems(kind, [v.id]);
+        li.appendChild(x);
+      } else li.appendChild(document.createElement("span"));
+      ul.appendChild(li);
     });
-    $("listHint").textContent = state.exemplo ? "Dados de exemplo. Adicione os seus para substituí-los." : "";
-    renderWarn();
-  }
-  function clearExample() {
-    if (state.exemplo) { state = { nomes: [], posicoes: [], exemplo: false }; }
-  }
-  function addItems(items) {
-    clearExample();
-    const arr = tab === "nomes" ? state.nomes : state.posicoes;
-    let dup = 0, added = 0;
-    items.map(s => s.trim()).filter(Boolean).forEach(s => {
-      if (tab === "nomes" && arr.some(a => a.toLowerCase() === s.toLowerCase())) { dup++; return; }
-      arr.push(s.slice(0, 120)); added++;
-    });
-    persist(); render();
-    if (dup) toast(dup + (dup > 1 ? " nomes repetidos ignorados" : " nome repetido ignorado"));
-    else if (added > 1) toast(added + " itens adicionados");
-  }
-  function renderWarn() {
-    const n = state.nomes.length, p = state.posicoes.length, w = $("warn");
-    $("drawBtn").disabled = !n || !p;
-    if (!n || !p) { w.hidden = false; w.textContent = "Cadastre pelo menos um nome e uma posição para sortear."; return; }
-    if (n > p) { w.hidden = false; w.textContent = (n - p) + " nome(s) ficarão sem posição: há " + n + " nomes e " + p + " posições."; return; }
-    if (p > n) { w.hidden = false; w.textContent = (p - n) + " posição(ões) ficarão vagas: há " + p + " posições e " + n + " nomes."; return; }
-    w.hidden = true;
+    $("listHint").textContent = ex ? "Dados de exemplo, não salvos. Adicione os seus para substituí-los." : "";
+    $("clearBox").hidden = ex || !arr.length;
+    renderStage();
   }
 
-  // ---------- sorteio ----------
-  function randInt(max) {
-    const buf = new Uint32Array(1), lim = Math.floor(0x100000000 / max) * max;
-    let x; do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= lim);
-    return x % max;
-  }
-  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  function code() { const b = new Uint8Array(4); crypto.getRandomValues(b); return Array.from(b, x => x.toString(16).padStart(2, "0")).join("").toUpperCase(); }
+  // ================= palco =================
+  function renderStage() {
+    const lock = activeLock(), ex = isExample();
+    const n = texts("nomes").length, p = texts("posicoes").length;
+    $("idlePanel").hidden = !!lock || !!running;
+    $("lockPanel").hidden = !lock || !!running;
+    $("runPanel").hidden = !running;
+    $("optsRow").hidden = !!running;
+    const chip = $("modeChip");
+    if (running) { chip.hidden = false; chip.className = "chip" + (running.teste ? " test" : ""); chip.textContent = running.teste ? "Teste" : "Oficial #" + running.codigo; }
+    else if (lock) { chip.hidden = false; chip.className = "chip"; chip.textContent = "Travado #" + lock.codigo; }
+    else chip.hidden = true;
 
-  function draw() {
-    if (revealTimer) return;
-    const nomes = shuffle(state.nomes);
-    const pares = state.posicoes.map((p, i) => ({ posicao: p, nome: nomes[i] || null }));
-    const sobra = nomes.slice(state.posicoes.length);
-    lastResult = { codigo: code(), quando: new Date().toISOString(), pares, sobra, totalNomes: state.nomes.length, exemplo: !!state.exemplo };
-    $("copyBtn").hidden = true;
+    if (lock && !running) {
+      $("lkFp").textContent = "Sorteio #" + lock.codigo + " · " + lock.nomes.length + " nomes · " + lock.posicoes.length + " posições\nImpressão digital: " + lock.compromisso;
+      $("lkFp").style.whiteSpace = "pre-wrap";
+      $("officialBtn").disabled = !canWrite;
+      $("cancelBtn").disabled = !canWrite;
+    }
+    const w = $("warn");
+    $("testBtn").disabled = !n || !p || busy;
+    $("prepBtn").disabled = !n || !p || ex || busy || !canWrite;
+    let msg = "";
+    if (!n || !p) msg = "Cadastre pelo menos um nome e uma posição para sortear.";
+    else if (ex) msg = "Com os dados de exemplo só dá para fazer sorteio de teste. Cadastre os seus para o sorteio oficial.";
+    else if (n > p) msg = (n - p) + " nome(s) ficarão sem posição: há " + n + " nomes e " + p + " posições.";
+    else if (p > n) msg = (p - n) + " posição(ões) ficarão vagas: há " + p + " posições e " + n + " nomes.";
+    w.hidden = !msg; w.textContent = msg;
+  }
+
+  async function prepare() {
+    if (busy || activeLock()) return;
+    const nomes = texts("nomes"), posicoes = texts("posicoes");
+    if (isExample() || !nomes.length || !posicoes.length) return;
+    busy = true; render();
+    try {
+      const segredo = newSecret(), compromisso = hashHex(segredo), codigo = compromisso.slice(0, 8).toUpperCase();
+      await putSecret(codigo, segredo);
+      await putSorteio({ codigo, status: "travado", travadoEm: new Date().toISOString(), nomes, posicoes, listHash: hashHex(listText(nomes, posicoes)), compromisso });
+      $("publico").value = ""; $("lkWarn").hidden = true;
+      $("ball").textContent = "🔒"; $("nowPos").textContent = "Sorteio #" + codigo; $("nowName").textContent = "Listas travadas";
+    } catch (e) { handleWriteErr(e); }
+    busy = false; render(); renderHist();
+  }
+
+  async function drawOfficial() {
+    const lock = activeLock(); if (!lock || busy || running) return;
+    busy = true; $("officialBtn").disabled = true;
+    const segredo = await getSecret(lock.codigo);
+    if (!segredo) {
+      busy = false; $("lkWarn").hidden = false;
+      $("lkWarn").textContent = "A chave deste sorteio está no aparelho ou navegador onde ele foi preparado. Sorteie de lá ou cancele este e prepare outro.";
+      render(); return;
+    }
+    const publico = $("publico").value.trim();
+    const r = computeDraw(lock.nomes, lock.posicoes, segredo, publico);
+    const doc = Object.assign({}, lock, { status: "concluido", segredo, publico, semente: r.semente, pares: r.pares, sobra: r.sobra, concluidoEm: new Date().toISOString() });
+    try { await putSorteio(doc); }   // grava ANTES de revelar: o resultado não pode ser refeito
+    catch (e) { busy = false; handleWriteErr(e); return; }
+    busy = false;
+    start({ codigo: doc.codigo, teste: false, quando: doc.concluidoEm, pares: r.pares, sobra: r.sobra, totalNomes: lock.nomes.length, publico, compromisso: doc.compromisso, pool: lock.nomes });
+  }
+
+  function drawTest() {
+    if (running || busy) return;
+    const nomes = texts("nomes"), posicoes = texts("posicoes");
+    const r = computeDraw(nomes, posicoes, newSecret(), "");
+    start({ codigo: null, teste: true, quando: new Date().toISOString(), pares: r.pares, sobra: r.sobra, totalNomes: nomes.length, pool: nomes });
+  }
+
+  function start(result) {
+    lastResult = result; running = { codigo: result.codigo, teste: result.teste };
+    $("testBanner").hidden = !result.teste;
+    $("copyBtn").hidden = true; $("backBtn").hidden = true;
+    render(); renderHist();
     if ($("optAnim").checked && !matchMedia("(prefers-reduced-motion: reduce)").matches) reveal(0);
     else finish();
   }
@@ -325,34 +551,35 @@
       box.appendChild(d); $("meta").hidden = true; return;
     }
     lastResult.pares.forEach((r, i) => {
-      const d = document.createElement("div");
-      const shown = i < upTo;
+      const d = document.createElement("div"), shown = i < upTo;
       d.className = "res" + (shown ? "" : " pending") + (fresh === i ? " fresh" : "");
       const p = document.createElement("div"); p.className = "p"; p.textContent = r.posicao;
       const w = document.createElement("div"); w.className = "w";
       w.textContent = shown ? (r.nome || "Vaga (sem participante)") : "…";
       d.append(p, w); box.appendChild(d);
     });
+    const m = $("meta");
     if (upTo >= lastResult.pares.length) {
-      const m = $("meta"); m.textContent = ""; m.hidden = false;
+      m.textContent = ""; m.hidden = false;
       const add = (k, v) => { const s = document.createElement("span"); s.append(k + " "); const b = document.createElement("b"); b.textContent = v; s.appendChild(b); m.appendChild(s); };
-      add("Código", "#" + lastResult.codigo);
+      add(lastResult.teste ? "Tipo" : "Código", lastResult.teste ? "Teste" : "#" + lastResult.codigo);
       add("Data", fmt(lastResult.quando));
       add("Participantes", String(lastResult.totalNomes));
+      if (!lastResult.teste) add("Contribuição do público", lastResult.publico || "(nenhuma)");
       if (lastResult.sobra.length) add("Sem posição", lastResult.sobra.join(", "));
-    } else $("meta").hidden = true;
+    } else m.hidden = true;
   }
   function reveal(i) {
     const pares = lastResult.pares;
-    $("drawBtn").disabled = true; $("skipBtn").hidden = false;
+    $("skipBtn").hidden = false;
     renderResults(i);
     const ball = $("ball"); ball.classList.add("spin"); ball.textContent = i + 1;
     $("nowPos").textContent = pares[i].posicao;
-    const pool = state.nomes.length ? state.nomes : ["…"];
+    const pl = lastResult.pool.length ? lastResult.pool : ["…"];
     let ticks = 0;
     revealTimer = setInterval(() => {
       ticks++;
-      $("nowName").textContent = pool[randInt(pool.length)];
+      $("nowName").textContent = pl[Math.floor(Math.random() * pl.length)]; // só visual
       if (ticks >= 14) {
         clearInterval(revealTimer); revealTimer = null;
         ball.classList.remove("spin");
@@ -363,98 +590,134 @@
       }
     }, 70);
   }
-  function stopReveal() { if (revealTimer) { clearInterval(revealTimer); clearTimeout(revealTimer); revealTimer = null; } }
   function finish() {
-    stopReveal();
+    if (revealTimer) { clearInterval(revealTimer); clearTimeout(revealTimer); revealTimer = null; }
     const ball = $("ball"); ball.classList.remove("spin"); ball.textContent = "✓";
     const first = lastResult.pares[0];
-    $("nowPos").textContent = "Sorteio #" + lastResult.codigo + " concluído";
+    $("nowPos").textContent = lastResult.teste ? "Sorteio de teste concluído" : "Sorteio #" + lastResult.codigo + " concluído";
     $("nowName").textContent = first && first.nome ? first.posicao + ": " + first.nome : "Concluído";
     renderResults(lastResult.pares.length);
-    $("skipBtn").hidden = true; $("copyBtn").hidden = false; renderWarn();
-    if ($("optSave").checked) saveHist(lastResult);
+    $("skipBtn").hidden = true; $("copyBtn").hidden = false; $("backBtn").hidden = false;
+    running = Object.assign({}, running, { done: true });
+    renderHist();
+  }
+  function backToIdle() {
+    running = null; $("ball").textContent = "?"; $("nowPos").textContent = "Aguardando"; $("nowName").textContent = "Pronto para sortear";
+    render(); renderHist();
   }
   function resultText(r) {
-    const linhas = ["Sorteio #" + r.codigo + " — " + fmt(r.quando)];
+    const linhas = [(r.teste ? "Sorteio de TESTE (não vale)" : "Sorteio #" + r.codigo) + " — " + fmt(r.quando)];
     r.pares.forEach(p => linhas.push(p.posicao + ": " + (p.nome || "Vaga")));
     if (r.sobra && r.sobra.length) linhas.push("Sem posição: " + r.sobra.join(", "));
+    if (!r.teste && r.compromisso) linhas.push("Impressão digital: " + r.compromisso);
     return linhas.join("\n");
   }
   function fmt(iso) { try { return new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "medium" }); } catch (e) { return iso; } }
 
-  // ---------- histórico ----------
-  async function saveHist(r) {
-    const item = { codigo: r.codigo, quando: r.quando, pares: r.pares, sobra: r.sobra, totalNomes: r.totalNomes, exemplo: r.exemplo };
-    if (histCol && canWrite) {
-      try { await histCol.doc(r.codigo).set(item); } catch (e) { handleWriteErr(e); }
-    } else {
-      hist = [item].concat(hist).slice(0, 50); local("sorteio.hist", hist); renderHist();
-    }
-  }
+  // ================= histórico =================
   function renderHist() {
     const box = $("hist"); box.textContent = "";
-    $("hClearBox").hidden = !hist.length;
-    if (!hist.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = "Os sorteios realizados ficam registrados aqui, com data, hora e código."; box.appendChild(d); return; }
-    hist.forEach(h => {
+    const list = sorteios.filter(s => !(running && !running.done && s.codigo === running.codigo));
+    if (!list.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = "Os sorteios oficiais ficam registrados aqui, com código, data, hora e os dados para conferência."; box.appendChild(d); return; }
+    list.forEach(h => {
       const d = document.createElement("details"); d.className = "hitem";
       const s = document.createElement("summary");
-      const t = document.createElement("div"); t.textContent = (h.pares[0] && h.pares[0].nome ? h.pares[0].posicao + ": " + h.pares[0].nome : "Sorteio") + (h.exemplo ? " (exemplo)" : "");
-      const c = document.createElement("span"); c.textContent = "#" + h.codigo + " · " + fmt(h.quando);
-      s.append(t, c);
-      const ol = document.createElement("ol");
-      h.pares.forEach(p => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = p.posicao; li.append(b, document.createTextNode(p.nome || "Vaga")); ol.appendChild(li); });
-      if (h.sobra && h.sobra.length) { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = "Sem posição"; li.append(b, document.createTextNode(h.sobra.join(", "))); ol.appendChild(li); }
+      const t = document.createElement("div");
+      const chip = document.createElement("span");
+      const st = h.status || "antigo";
+      chip.className = "chip " + ({ concluido: "ok", travado: "lock", cancelado: "off", antigo: "off" })[st];
+      chip.textContent = ({ concluido: "Concluído", travado: "Travado", cancelado: "Cancelado", antigo: "Sem prova" })[st];
+      t.append(chip, " ");
+      const first = h.pares && h.pares[0];
+      t.append(st === "concluido" || st === "antigo" ? (first && first.nome ? first.posicao + ": " + first.nome : "Sorteio") : (h.nomes ? h.nomes.length + " nomes · " + h.posicoes.length + " posições" : ""));
+      const c = document.createElement("span"); c.textContent = "#" + h.codigo + " · " + fmt(h.concluidoEm || h.canceladoEm || h.travadoEm || h.quando);
+      s.append(t, c); d.appendChild(s);
+      if (h.pares) {
+        const ol = document.createElement("ol");
+        h.pares.forEach(p => { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = p.posicao; li.append(b, document.createTextNode(p.nome || "Vaga")); ol.appendChild(li); });
+        if (h.sobra && h.sobra.length) { const li = document.createElement("li"); const b = document.createElement("b"); b.textContent = "Sem posição"; li.append(b, document.createTextNode(h.sobra.join(", "))); ol.appendChild(li); }
+        d.appendChild(ol);
+      }
+      const info = document.createElement("p"); info.className = "hint"; info.style.marginTop = "8px"; info.style.overflowWrap = "anywhere";
+      if (st === "antigo") info.textContent = "Feito na versão anterior do portal, sem impressão digital. Não pode ser conferido.";
+      else info.textContent = "Impressão digital: " + h.compromisso + (st === "concluido" ? " · Contribuição do público: " + (h.publico || "(nenhuma)") : "");
+      d.appendChild(info);
+      const check = document.createElement("div"); check.className = "check";
       const row = document.createElement("div"); row.className = "row"; row.style.marginTop = "8px";
-      const cp = document.createElement("button"); cp.className = "btn"; cp.type = "button"; cp.textContent = "Copiar";
-      cp.onclick = () => copy(resultText(h));
-      row.appendChild(cp);
-      d.append(s, ol, row); box.appendChild(d);
+      if (h.pares) { const cp = document.createElement("button"); cp.className = "btn"; cp.type = "button"; cp.textContent = "Copiar resultado"; cp.onclick = () => copy(resultText(Object.assign({ quando: h.concluidoEm || h.quando }, h)), "Resultado copiado"); row.appendChild(cp); }
+      if (st === "concluido") {
+        const vb = document.createElement("button"); vb.className = "btn"; vb.type = "button"; vb.textContent = "Conferir";
+        vb.onclick = () => {
+          check.textContent = "";
+          verify(h).forEach(([ok, label]) => { const l = document.createElement("div"); l.className = ok ? "good" : "bad"; l.textContent = (ok ? "✓ " : "✗ ") + label; check.appendChild(l); });
+        };
+        const dj = document.createElement("button"); dj.className = "btn"; dj.type = "button"; dj.textContent = "Copiar dados de verificação";
+        dj.onclick = () => copy(JSON.stringify({ codigo: h.codigo, nomes: h.nomes, posicoes: h.posicoes, listHash: h.listHash, compromisso: h.compromisso, segredo: h.segredo, publico: h.publico || "", pares: h.pares, sobra: h.sobra || [] }, null, 1), "Dados de verificação copiados");
+        row.append(vb, dj);
+      }
+      if (row.childNodes.length) d.appendChild(row);
+      d.appendChild(check);
+      box.appendChild(d);
     });
   }
 
-  // ---------- util ----------
+  // ================= util =================
   let toastT = null;
-  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
-  function copy(txt) {
-    const fallback = () => { const ta = $("bulkInput"); $("bulk").open = true; ta.value = txt; ta.select(); toast("Texto selecionado. Use Copiar do seu aparelho."); };
-    try { navigator.clipboard.writeText(txt).then(() => toast("Resultado copiado"), fallback); } catch (e) { fallback(); }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+  function copy(txt, ok) {
+    const fallback = () => { const ta = $("bulkInput"); $("bulk").open = true; ta.disabled = false; ta.value = txt; ta.select(); toast("Texto selecionado na caixa de colagem. Use Copiar do seu aparelho."); };
+    try { navigator.clipboard.writeText(txt).then(() => toast(ok || "Copiado"), fallback); } catch (e) { fallback(); }
   }
-  function confirmIn(boxId, label, onYes) {
+  function confirmIn(boxId, label, yesLabel, onYes) {
     const box = $(boxId), orig = Array.from(box.childNodes);
     box.textContent = "";
     const q = document.createElement("span"); q.textContent = label;
-    const yes = document.createElement("button"); yes.className = "btn danger"; yes.type = "button"; yes.textContent = "Sim, apagar";
-    const no = document.createElement("button"); no.className = "btn ghost"; no.type = "button"; no.textContent = "Cancelar";
+    const yes = document.createElement("button"); yes.className = "btn danger"; yes.type = "button"; yes.textContent = yesLabel;
+    const no = document.createElement("button"); no.className = "btn ghost"; no.type = "button"; no.textContent = "Voltar";
     const restore = () => { box.textContent = ""; orig.forEach(n => box.appendChild(n)); };
     yes.onclick = () => { restore(); onYes(); }; no.onclick = restore;
     box.append(q, yes, no); no.focus();
   }
 
-  // ---------- eventos ----------
+  // ================= eventos =================
   $("tabNomes").onclick = () => { tab = "nomes"; render(); };
   $("tabPos").onclick = () => { tab = "posicoes"; render(); };
-  $("addForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("addInput").value; if (!v.trim()) return; addItems([v]); $("addInput").value = ""; $("addInput").focus(); });
-  $("bulkBtn").onclick = () => { const v = $("bulkInput").value; if (!v.trim()) return; addItems(v.split(/\r?\n|;/)); $("bulkInput").value = ""; $("bulk").open = false; };
-  $("autoBtn").onclick = () => {
-    const n = parseInt($("autoN").value, 10) || state.nomes.length;
-    if (!n || n > 500) { toast("Informe uma quantidade entre 1 e 500"); return; }
-    clearExample(); state.posicoes = Array.from({ length: n }, (_, i) => (i + 1) + "º lugar"); persist(); render();
+  $("addForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("addInput").value; if (!v.trim()) return; addItems(tab, [v]); $("addInput").value = ""; $("addInput").focus(); });
+  $("bulkBtn").onclick = () => { const v = $("bulkInput").value; if (!v.trim()) return; addItems(tab, v.split(/\r?\n|;/)); $("bulkInput").value = ""; $("bulk").open = false; };
+  $("autoBtn").onclick = async () => {
+    const n = parseInt($("autoN").value, 10) || texts("nomes").length;
+    if (!n || n > MAXITEMS) { toast("Informe uma quantidade entre 1 e " + MAXITEMS); return; }
+    const old = items.posicoes.map(x => x.id);
+    if (old.length) await removeItems("posicoes", old);
+    addItems("posicoes", Array.from({ length: n }, (_, i) => (i + 1) + "º lugar"));
   };
-  $("clearBtn").onclick = () => confirmIn("clearBox", "Apagar todos os " + (tab === "nomes" ? "nomes" : "posições") + "?", () => {
-    clearExample(); if (tab === "nomes") state.nomes = []; else state.posicoes = []; persist(); render();
+  $("clearBtn").onclick = () => confirmIn("clearBox", "Apagar todos os " + (tab === "nomes" ? "nomes" : "posições") + "?", "Sim, apagar", () => removeItems(tab, items[tab].map(x => x.id)));
+  $("prepBtn").onclick = prepare;
+  $("testBtn").onclick = drawTest;
+  $("officialBtn").onclick = drawOfficial;
+  $("cancelBtn").onclick = () => confirmIn("cancelBox", "Cancelar? Fica registrado no histórico.", "Sim, cancelar", async () => {
+    const lock = activeLock(); if (!lock) return;
+    try { await putSorteio(Object.assign({}, lock, { status: "cancelado", canceladoEm: new Date().toISOString() })); } catch (e) { handleWriteErr(e); }
+    backToIdle();
   });
-  $("drawBtn").onclick = draw;
+  $("lkCopy").onclick = () => { const l = activeLock(); if (l) copy("Sorteio #" + l.codigo + "\nImpressão digital: " + l.compromisso, "Copiado"); };
   $("skipBtn").onclick = finish;
-  $("copyBtn").onclick = () => lastResult && copy(resultText(lastResult));
-  $("hClearBtn").onclick = () => confirmIn("hClearBox", "Apagar todo o histórico?", async () => {
-    if (histCol && canWrite) { for (const h of hist.slice()) { try { await histCol.doc(h.codigo).delete(); } catch (e) { handleWriteErr(e); break; } } }
-    else { hist = []; local("sorteio.hist", hist); renderHist(); }
-  });
+  $("copyBtn").onclick = () => lastResult && copy(resultText(lastResult), "Resultado copiado");
+  $("backBtn").onclick = backToIdle;
 
-  // ---------- início ----------
-  const saved = local("sorteio.state");
-  state = saved && (saved.nomes || saved.posicoes) ? saved : JSON.parse(JSON.stringify(EXEMPLO));
-  hist = local("sorteio.hist") || [];
+  // ================= início =================
+  function loadLocal() {
+    items = local("sorteio.v2.items") || { nomes: [], posicoes: [] };
+    sorteios = local("sorteio.v2.sorteios") || [];
+    const old = local("sorteio.state");   // versão anterior
+    if (old && !old.exemplo && !items.nomes.length && !items.posicoes.length) {
+      const b = Date.now() * 1000;
+      items.nomes = (old.nomes || []).map((t, i) => ({ id: newId(), texto: t, ordem: b + i }));
+      items.posicoes = (old.posicoes || []).map((t, i) => ({ id: newId(), texto: t, ordem: b + i }));
+      local("sorteio.v2.items", items);
+    }
+  }
+  loadLocal();
   render(); renderResults(0); renderHist();
   setSync(false, "Salvo só neste navegador");
 
@@ -464,26 +727,37 @@
     if (!db) return;
     try {
       const user = await window.claude.use("user");
-      if (user && user.can) { const w = await user.can("data.write"); if (w === false) canWrite = false; }
+      if (user) { uid = await user.id(); const w = user.can ? await user.can("data.write") : null; if (w === false) canWrite = false; }
     } catch (e) {}
-    stateRef = db.doc("portal/estado");
-    histCol = db.collection("sorteios");
-    let first = true;
-    const loadTimer = setTimeout(() => setSync(false, "Sem conexão com a conta; salvando neste navegador"), 10000);
-    stateRef.onSnapshot((snap) => {
-      if (!snap.metadata.fromCache) clearTimeout(loadTimer);
-      if (snap.exists) {
-        const d = snap.data();
-        if (!snap.metadata.hasPendingWrites) state = { nomes: (d.nomes || []).slice(), posicoes: (d.posicoes || []).slice(), exemplo: !!d.exemplo };
+    online = true;
+    const loaded = { nomes: false, posicoes: false, sorteios: false };
+    const loadTimer = setTimeout(() => { if (!loaded.nomes) setSync(false, "Sem conexão com a conta ainda"); }, 10000);
+    const toItems = (snap) => snap.docs.map(d => { const x = d.data(); return { id: d.id, texto: x.texto, ordem: x.ordem }; });
+    let migrated = false;
+    async function maybeMigrate() {
+      if (migrated || !loaded.nomes || !loaded.posicoes || !canWrite) return;
+      migrated = true;
+      try {
+        const st = await db.doc("portal/estado").get();
+        if (!st.exists) return;
+        const d = st.data();
+        if (!d.exemplo && !items.nomes.length && !items.posicoes.length) {
+          if (d.nomes && d.nomes.length) await addItems("nomes", d.nomes);
+          if (d.posicoes && d.posicoes.length) await addItems("posicoes", d.posicoes);
+        }
+        await db.doc("portal/estado").delete();
+      } catch (e) {}
+    }
+    ["nomes", "posicoes"].forEach(kind => {
+      db.collection(kind).orderBy("ordem").limit(MAXITEMS).onSnapshot((snap) => {
+        items[kind] = toItems(snap);
+        if (!snap.metadata.fromCache) { loaded[kind] = true; clearTimeout(loadTimer); if (!busy) setSync(true, canWrite ? "Salvo na sua conta" : "Somente leitura"); maybeMigrate(); }
         render();
-      } else if (first && !snap.metadata.fromCache && canWrite) {
-        doSave(); // envia o que já existe (exemplo ou dados locais)
-      }
-      first = false;
-      setSync(true, canWrite ? "Salvo na sua conta" : "Somente leitura");
-    }, () => setSync(false, "Salvando só neste navegador"));
-    histCol.orderBy("quando", "desc").limit(50).onSnapshot((snap) => {
-      hist = snap.docs.map(d => d.data()); renderHist();
+      }, () => setSync(false, "Não foi possível ler a lista"));
+    });
+    db.collection("sorteios").limit(500).onSnapshot((snap) => {
+      sorteios = snap.docs.map(d => d.data()).sort((a, b) => String(b.travadoEm || b.quando || "").localeCompare(String(a.travadoEm || a.quando || "")));
+      render(); renderHist();
     }, () => {});
   })();
 })();
