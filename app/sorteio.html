@@ -244,8 +244,11 @@
   </div>
 
   <section class="panel" aria-labelledby="hTitle">
-    <h2 id="hTitle">Histórico de sorteios oficiais</h2>
-    <p class="hint">Todo sorteio oficial fica registrado aqui, inclusive os cancelados. O histórico não pode ser apagado pelo portal.</p>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 id="hTitle">Histórico de sorteios oficiais</h2>
+      <div class="confirm" id="hClearBox" hidden><button class="btn ghost danger" type="button" id="hClearBtn">Apagar todos</button></div>
+    </div>
+    <p class="hint">Todo sorteio oficial fica registrado aqui, inclusive os cancelados. Um sorteio apagado não pode mais ser conferido.</p>
     <div class="hist" id="hist"></div>
     <details class="howto">
       <summary>Como conferir um sorteio por conta própria</summary>
@@ -334,7 +337,7 @@
   let items = { nomes: [], posicoes: [] };   // {id, texto, ordem}
   let sorteios = [];                          // registros oficiais
   let tab = "nomes";
-  let db = null, uid = null, canWrite = true, online = false;
+  let db = null, uid = null, canWrite = true, canAdmin = true, online = false;
   const secrets = {};
   let running = null;      // {codigo|null, teste}
   let lastResult = null, revealTimer = null, busy = false;
@@ -415,6 +418,15 @@
       saveLocal(); return;
     }
     await retry(() => db.doc("sorteios/" + doc.codigo).set(doc));
+  }
+  async function deleteSorteios(codigos) {
+    codigos.forEach(c => { delete secrets[c]; try { localStorage.removeItem("sorteio.chave." + c); } catch (e) {} });
+    if (!online) { sorteios = sorteios.filter(s => !codigos.includes(s.codigo)); saveLocal(); render(); renderHist(); toast(codigos.length > 1 ? codigos.length + " sorteios apagados" : "Sorteio apagado"); return; }
+    try {
+      await pool(codigos.map(c => () => db.doc("sorteios/" + c).delete()));
+      if (uid) await pool(codigos.map(c => () => db.doc("data/users/" + uid + "/" + c).delete().catch(() => {})));
+      toast(codigos.length > 1 ? codigos.length + " sorteios apagados" : "Sorteio apagado");
+    } catch (e) { handleWriteErr(e); }
   }
   async function putSecret(codigo, segredo) {
     secrets[codigo] = segredo;
@@ -618,6 +630,7 @@
   function renderHist() {
     const box = $("hist"); box.textContent = "";
     const list = sorteios.filter(s => !(running && !running.done && s.codigo === running.codigo));
+    $("hClearBox").hidden = !list.length || !canAdmin || !canWrite;
     if (!list.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = "Os sorteios oficiais ficam registrados aqui, com código, data, hora e os dados para conferência."; box.appendChild(d); return; }
     list.forEach(h => {
       const d = document.createElement("details"); d.className = "hitem";
@@ -655,6 +668,12 @@
         dj.onclick = () => copy(JSON.stringify({ codigo: h.codigo, nomes: h.nomes, posicoes: h.posicoes, listHash: h.listHash, compromisso: h.compromisso, segredo: h.segredo, publico: h.publico || "", pares: h.pares, sobra: h.sobra || [] }, null, 1), "Dados de verificação copiados");
         row.append(vb, dj);
       }
+      if (canAdmin && canWrite) {
+        const del = document.createElement("div"); del.className = "confirm";
+        const db_ = document.createElement("button"); db_.className = "btn ghost danger"; db_.type = "button"; db_.textContent = "Apagar";
+        db_.onclick = () => confirmIn(del, "Apagar o sorteio #" + h.codigo + "?", "Sim, apagar", () => deleteSorteios([h.codigo]));
+        del.appendChild(db_); row.appendChild(del);
+      }
       if (row.childNodes.length) d.appendChild(row);
       d.appendChild(check);
       box.appendChild(d);
@@ -669,7 +688,7 @@
     try { navigator.clipboard.writeText(txt).then(() => toast(ok || "Copiado"), fallback); } catch (e) { fallback(); }
   }
   function confirmIn(boxId, label, yesLabel, onYes) {
-    const box = $(boxId), orig = Array.from(box.childNodes);
+    const box = typeof boxId === "string" ? $(boxId) : boxId, orig = Array.from(box.childNodes);
     box.textContent = "";
     const q = document.createElement("span"); q.textContent = label;
     const yes = document.createElement("button"); yes.className = "btn danger"; yes.type = "button"; yes.textContent = yesLabel;
@@ -701,6 +720,7 @@
     backToIdle();
   });
   $("lkCopy").onclick = () => { const l = activeLock(); if (l) copy("Sorteio #" + l.codigo + "\nImpressão digital: " + l.compromisso, "Copiado"); };
+  $("hClearBtn").onclick = () => confirmIn("hClearBox", "Apagar todos os " + sorteios.length + " sorteios do histórico?", "Sim, apagar todos", () => deleteSorteios(sorteios.map(s => s.codigo)));
   $("skipBtn").onclick = finish;
   $("copyBtn").onclick = () => lastResult && copy(resultText(lastResult), "Resultado copiado");
   $("backBtn").onclick = backToIdle;
@@ -727,7 +747,11 @@
     if (!db) return;
     try {
       const user = await window.claude.use("user");
-      if (user) { uid = await user.id(); const w = user.can ? await user.can("data.write") : null; if (w === false) canWrite = false; }
+      if (user) {
+        uid = await user.id();
+        const w = user.can ? await user.can("data.write") : null; if (w === false) canWrite = false;
+        const a = user.canEdit ? await user.canEdit() : null; if (a === false) canAdmin = false;
+      }
     } catch (e) {}
     online = true;
     const loaded = { nomes: false, posicoes: false, sorteios: false };
