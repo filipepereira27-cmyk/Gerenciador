@@ -1,0 +1,2088 @@
+{
+"m001": {
+"codigo": "801497",
+"descricao": "FILTRO",
+"categoria": "EPI",
+"local": "LIBRACOM",
+"origem": "planilha"
+},
+"m002": {
+"codigo": "801496",
+"descricao": "FILTRO PARA POEIRA",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m003": {
+"codigo": "5000123",
+"descricao": "LUVA AGENTE MECANICO TAM GG",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m004": {
+"codigo": "5000122",
+"descricao": "LUVA AGENTE MECANICO TAM G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m005": {
+"codigo": "5000121",
+"descricao": "LUVA AGENTE MECANICO TAM M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m006": {
+"codigo": "5000120",
+"descricao": "LUVA AGENTE MECANICO TAM P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m007": {
+"codigo": "804405",
+"descricao": "LUVA ANTICORTE CANO CURTO (EG)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m008": {
+"codigo": "804404",
+"descricao": "LUVA ANTICORTE CANO CURTO (G)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m009": {
+"codigo": "804403",
+"descricao": "LUVA ANTICORTE CANO CURTO (M)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m010": {
+"codigo": "804402",
+"descricao": "LUVA ANTICORTE CANO CURTO (P)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m011": {
+"codigo": "5000379",
+"descricao": "LUVA ANTICORTE CANO LONGO (G)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m012": {
+"codigo": "5000380",
+"descricao": "LUVA ANTICORTE CANO LONGO (M)",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m013": {
+"codigo": "804424",
+"descricao": "LUVA DE ALTA",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m014": {
+"codigo": "5000375",
+"descricao": "LUVA DE HELANCA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m015": {
+"codigo": "5000372",
+"descricao": "LUVA DE LÃ PIGMENTADA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m016": {
+"codigo": "801182",
+"descricao": "LUVA DE PROCEDIMENTO NITRILO",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m017": {
+"codigo": "5000385",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m018": {
+"codigo": "5000386",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO GG",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m019": {
+"codigo": "5000384",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m020": {
+"codigo": "5000383",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m021": {
+"codigo": "5000382",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO PP",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m022": {
+"codigo": "5000373",
+"descricao": "LUVA DE VAQUETA CANO CURTO TAMANHO XG",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m023": {
+"codigo": "5000374",
+"descricao": "LUVA DE VAQUETA CANO LONGO",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m024": {
+"codigo": "5000371",
+"descricao": "LUVA COM MANGOTE PARA JATO",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m025": {
+"codigo": "804310",
+"descricao": "LUVA KROMET TAM G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m026": {
+"codigo": "804309",
+"descricao": "LUVA KROMET TAM M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m027": {
+"codigo": "804308",
+"descricao": "LUVA KROMET TAM P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m028": {
+"codigo": "804508",
+"descricao": "LUVA LATEX TAM G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m029": {
+"codigo": "804507",
+"descricao": "LUVA LATEX TAM M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m030": {
+"codigo": "804506",
+"descricao": "LUVA LATEX TAM P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m031": {
+"codigo": "5000376",
+"descricao": "LUVA NEOPREME TAM G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m032": {
+"codigo": "5000377",
+"descricao": "LUVA NEOPREME TAM M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m033": {
+"codigo": "5000378",
+"descricao": "LUVA NEOPREME TAM P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m034": {
+"codigo": "5000381",
+"descricao": "LUVA TAMANHO 10 DE ALTA TEMPERATURA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m035": {
+"codigo": "804371",
+"descricao": "MANGOTE",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m036": {
+"codigo": "804336",
+"descricao": "MASCARA COM TELA DE PROTEÇÃO",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m037": {
+"codigo": "804337",
+"descricao": "MASCARA TAM L OU G",
+"categoria": "EPI",
+"local": "LIBRACOM",
+"origem": "planilha"
+},
+"m038": {
+"codigo": "804544",
+"descricao": "ÓCULOS",
+"categoria": "EPI",
+"local": "EMPILHADEIRA",
+"origem": "planilha"
+},
+"m039": {
+"codigo": "801131",
+"descricao": "ÓCULOS DE PROTEÇÃO INCOLOR",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m040": {
+"codigo": "801215",
+"descricao": "OCULOS DE SOBREPOSIÇÃO",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m041": {
+"codigo": "801211",
+"descricao": "OCULOS PANORAMICO (AMPLA VISÃO - PRENSA)",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m042": {
+"codigo": "801388",
+"descricao": "PALMILHA PARA CALÇADOS TAM 37",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m043": {
+"codigo": "801389",
+"descricao": "PALMILHA PARA CALÇADOS TAM 38",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m044": {
+"codigo": "801390",
+"descricao": "PALMILHA PARA CALÇADOS TAM 39",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m045": {
+"codigo": "801391",
+"descricao": "PALMILHA PARA CALÇADOS TAM 40",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m046": {
+"codigo": "801392",
+"descricao": "PALMILHA PARA CALÇADOS TAM 41",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m047": {
+"codigo": "801393",
+"descricao": "PALMILHA PARA CALÇADOS TAM 42",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m048": {
+"codigo": "801394",
+"descricao": "PALMILHA PARA CALÇADOS TAM 43",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m049": {
+"codigo": "801395",
+"descricao": "PALMILHA PARA CALÇADOS TAM 44",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m050": {
+"codigo": "801396",
+"descricao": "PALMILHA PARA CALÇADOS TAM 45",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m051": {
+"codigo": "801127",
+"descricao": "PROTETOR AURICULAR TAM P",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m052": {
+"codigo": "804270",
+"descricao": "PROTETOR AURICULAR TAM M",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m053": {
+"codigo": "801120",
+"descricao": "PROTETOR AURICULAR TAM G",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m054": {
+"codigo": "5000331",
+"descricao": "PROTETOR CONCHA NOVO",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m055": {
+"codigo": "801128",
+"descricao": "PROTETOR FACIAL",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m056": {
+"codigo": "804110",
+"descricao": "PROTETOR SOLAR",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m057": {
+"codigo": "5000332",
+"descricao": "REPARO PROTETOR CONCHA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m058": {
+"codigo": "804166",
+"descricao": "RESPIRADOR COM VÁLVULA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m059": {
+"codigo": "804336",
+"descricao": "RESPIRADOR LIBRACOM",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m060": {
+"codigo": "804463",
+"descricao": "RESPIRADOR SEM VÁLVULA",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m061": {
+"codigo": "801081",
+"descricao": "TAIVEK",
+"categoria": "EPI",
+"local": "LIBRACOM",
+"origem": "planilha"
+},
+"m062": {
+"codigo": "801451",
+"descricao": "TIRANTE",
+"categoria": "EPI",
+"local": "PRENSA",
+"origem": "planilha"
+},
+"m063": {
+"codigo": "801835",
+"descricao": "LUVA ANTICORTE CANO LONGO",
+"categoria": "EPI",
+"local": "MESA",
+"origem": "planilha"
+},
+"m064": {
+"codigo": "5000390",
+"descricao": "LUVA ISOLANTE DE BORRACHA 500V TAM 9",
+"categoria": "EPI",
+"local": "",
+"origem": "planilha"
+},
+"m065": {
+"codigo": "5000234",
+"descricao": "AVENTAL",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m066": {
+"codigo": "5000514",
+"descricao": "CALÇA PRETA DA BRIGADA 38",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m067": {
+"codigo": "5000515",
+"descricao": "CALÇA PRETA DA BRIGADA 40",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m068": {
+"codigo": "5000516",
+"descricao": "CALÇA PRETA DA BRIGADA 42",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m069": {
+"codigo": "5000517",
+"descricao": "CALÇA PRETA DA BRIGADA 44",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m070": {
+"codigo": "5000518",
+"descricao": "CALÇA PRETA DA BRIGADA 46",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m071": {
+"codigo": "5000519",
+"descricao": "CALÇA PRETA DA BRIGADA 48",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m072": {
+"codigo": "5000520",
+"descricao": "CALÇA PRETA DA BRIGADA 50",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m073": {
+"codigo": "801302",
+"descricao": "CALÇA DE BRIM AZUL TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m074": {
+"codigo": "801303",
+"descricao": "CALÇA DE BRIM AZUL TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m075": {
+"codigo": "801301",
+"descricao": "CALÇA DE BRIM AZUL TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m076": {
+"codigo": "801300",
+"descricao": "CALÇA DE BRIM AZUL TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m077": {
+"codigo": "801209",
+"descricao": "CALÇA DE BRIM AZUL TAM PP",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m078": {
+"codigo": "801304",
+"descricao": "CALÇA DE BRIM AZUL TAM XGG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m079": {
+"codigo": "5000212",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 33 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m080": {
+"codigo": "5000213",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 34 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m081": {
+"codigo": "5000205",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 40 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m082": {
+"codigo": "5000206",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 41 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m083": {
+"codigo": "5000207",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 42 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m084": {
+"codigo": "5000208",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 43 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m085": {
+"codigo": "5000209",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 44 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m086": {
+"codigo": "5000210",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 45 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m087": {
+"codigo": "5000211",
+"descricao": "CALCADO DE SEGURANCA LINHA NEW PRIME TAM: 46 - C.A. 34524",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m088": {
+"codigo": "801286",
+"descricao": "CAMISA MANGA LONGA VERMELHA TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m089": {
+"codigo": "801287",
+"descricao": "CAMISA MANGA LONGA VERMELHA TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m090": {
+"codigo": "801285",
+"descricao": "CAMISA MANGA LONGA VERMELHA TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m091": {
+"codigo": "801284",
+"descricao": "CAMISA MANGA LONGA VERMELHA TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m092": {
+"codigo": "801276",
+"descricao": "CAMISA MANGA LONGA AZUL TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m093": {
+"codigo": "801277",
+"descricao": "CAMISA MANGA LONGA AZUL TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m094": {
+"codigo": "801275",
+"descricao": "CAMISA MANGA LONGA AZUL TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m095": {
+"codigo": "801274",
+"descricao": "CAMISA MANGA LONGA AZUL TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m096": {
+"codigo": "801250",
+"descricao": "CAMISETA MANGA CURTA AZUL TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m097": {
+"codigo": "801251",
+"descricao": "CAMISETA MANGA CURTA AZUL TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m098": {
+"codigo": "801249",
+"descricao": "CAMISETA MANGA CURTA AZUL TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m099": {
+"codigo": "801248",
+"descricao": "CAMISETA MANGA CURTA AZUL TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m100": {
+"codigo": "801252",
+"descricao": "CAMISETA MANGA CURTA AZUL TAM XGG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m101": {
+"codigo": "801432",
+"descricao": "CAMISETA MANGA CURTA PARA PCD TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m102": {
+"codigo": "801433",
+"descricao": "CAMISETA MANGA CURTA PARA PCD TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m103": {
+"codigo": "801431",
+"descricao": "CAMISETA MANGA CURTA PARA PCD TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m104": {
+"codigo": "801430",
+"descricao": "CAMISETA MANGA CURTA PARA PCD TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m105": {
+"codigo": "801434",
+"descricao": "CAMISETA MANGA CURTA PARA PCD TAM XGG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m106": {
+"codigo": "801266",
+"descricao": "CAMISETA MANGA CURTA VERMELHA TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m107": {
+"codigo": "801267",
+"descricao": "CAMISETA MANGA CURTA VERMELHA TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m108": {
+"codigo": "801265",
+"descricao": "CAMISETA MANGA CURTA VERMELHA TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m109": {
+"codigo": "801264",
+"descricao": "CAMISETA MANGA CURTA VERMELHA TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m110": {
+"codigo": "801268",
+"descricao": "CAMISETA MANGA CURTA VERMELHA TAM XGG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m111": {
+"codigo": "804256",
+"descricao": "COLETE TIPO X LARANJA STF - VACL95030",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m112": {
+"codigo": "5000025",
+"descricao": "COLETE VERDE REFLETIVO",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m113": {
+"codigo": "801373",
+"descricao": "GUARDA PÓ DE BRIM TAM G",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m114": {
+"codigo": "801277",
+"descricao": "GUARDA PÓ DE BRIM TAM GG",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m115": {
+"codigo": "801372",
+"descricao": "GUARDA PÓ DE BRIM TAM M",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m116": {
+"codigo": "801371",
+"descricao": "GUARDA PÓ DE BRIM TAM P",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m117": {
+"codigo": "801370",
+"descricao": "GUARDA PÓ DE BRIM TAM PP",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m118": {
+"codigo": "5000188",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 35 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m119": {
+"codigo": "5000189",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 36 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m120": {
+"codigo": "5000190",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 37 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m121": {
+"codigo": "5000191",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 38 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m122": {
+"codigo": "5000192",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 39 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m123": {
+"codigo": "5000193",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 40 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m124": {
+"codigo": "5000194",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 41 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m125": {
+"codigo": "5000195",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 42 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m126": {
+"codigo": "5000196",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 43 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m127": {
+"codigo": "5000197",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 44 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m128": {
+"codigo": "5000198",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 45 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m129": {
+"codigo": "5000199",
+"descricao": "TENIS BIODIVERSIDADE COM CADARÇO TAM 46 - Linha new prime",
+"categoria": "Uniformes e calçados",
+"local": "",
+"origem": "planilha"
+},
+"m130": {
+"codigo": "40110010285",
+"descricao": "APLICADOR DE FITA P/ CAIXAS",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m131": {
+"codigo": "184021",
+"descricao": "ASPIRAL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m132": {
+"codigo": "40020010029",
+"descricao": "BICO DE RETIFICA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m133": {
+"codigo": "40110020377",
+"descricao": "BIT PHILIPS",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m134": {
+"codigo": "184277",
+"descricao": "BOBINA DE PONTO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m135": {
+"codigo": "40020030154",
+"descricao": "BROCA 1/16 X 100 (EXPESSA)",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m136": {
+"codigo": "120996",
+"descricao": "BROCA PARA MOLDE ALUMINIO (FINA)",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m137": {
+"codigo": "40110040001",
+"descricao": "CADEADO CR25",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m138": {
+"codigo": "40110040002",
+"descricao": "CADEADO CR35",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m139": {
+"codigo": "184026",
+"descricao": "CADERNO DE CAPA DURA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m140": {
+"codigo": "184205",
+"descricao": "CALCULADORA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m141": {
+"codigo": "184028",
+"descricao": "CANETA AZUL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m142": {
+"codigo": "184029",
+"descricao": "CANETA PRETA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m143": {
+"codigo": "187590",
+"descricao": "CAPA PARA ENCADERNAÇÃO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m144": {
+"codigo": "187571",
+"descricao": "CLIPE",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m145": {
+"codigo": "187591",
+"descricao": "CONTRA CAPA PARA ENCADERNAÇÃO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m146": {
+"codigo": "6700046",
+"descricao": "COPO DESCARTAVEL 200 ML",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m147": {
+"codigo": "6700047",
+"descricao": "COPO DESCARTAVEL 80 ML",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m148": {
+"codigo": "184049",
+"descricao": "CORRETIVO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m149": {
+"codigo": "40010130012",
+"descricao": "ENFORCA GATO 39 CM",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m150": {
+"codigo": "184010",
+"descricao": "ENVELOPE MARROM COM LOGO VIPAL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m151": {
+"codigo": "184166",
+"descricao": "ENVELOPE PARA PLASTIFICAÇÃO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m152": {
+"codigo": "801152",
+"descricao": "ESPELHO CONVEXO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m153": {
+"codigo": "40020100040",
+"descricao": "FIBRA SINTETICA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m154": {
+"codigo": "140820",
+"descricao": "FITA ADESIVA CALANDRA GRANGE",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m155": {
+"codigo": "140803",
+"descricao": "FITA ADESIVA TRANSPARENTE (DUREX COMUM)",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m156": {
+"codigo": "140801",
+"descricao": "FITA ADESIVA TRANSPARENTE CALANDRA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m157": {
+"codigo": "40020010064",
+"descricao": "FITA DUPLA FACE",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m158": {
+"codigo": "140806",
+"descricao": "FITA KRAFT CREPADA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m159": {
+"codigo": "40130020172",
+"descricao": "FITA PARA ETIQUETADORA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m160": {
+"codigo": "801236",
+"descricao": "FITA ZEBRADA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m161": {
+"codigo": "090781",
+"descricao": "GIZ INTERNO AMARELO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m162": {
+"codigo": "184173",
+"descricao": "GRAMPEADOR PEQUENO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m163": {
+"codigo": "187594",
+"descricao": "GRAMPO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m164": {
+"codigo": "184056",
+"descricao": "MARCA TEXTO AMARELO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m165": {
+"codigo": "184067",
+"descricao": "MARCA TEXTO PRETO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m166": {
+"codigo": "184054",
+"descricao": "MARCA TEXTO ROSA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m167": {
+"codigo": "184055",
+"descricao": "MARCA TEXTO VERDE",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m168": {
+"codigo": "184068",
+"descricao": "MARCADOR PRA QUADRO BRANCO- AZUL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m169": {
+"codigo": "184067",
+"descricao": "MARCADOR PRA QUADRO BRANCO- PRETO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m170": {
+"codigo": "40110040017",
+"descricao": "MIOLO PARA PORTA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m171": {
+"codigo": "640511",
+"descricao": "MOUSE COM FIO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m172": {
+"codigo": "187593",
+"descricao": "PAPEL A 4",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m173": {
+"codigo": "184084",
+"descricao": "PASTA CATALOGO A4 PRETA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m174": {
+"codigo": "184148",
+"descricao": "PASTA L AZUL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m175": {
+"codigo": "40010070078",
+"descricao": "PILHA 9 V",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m176": {
+"codigo": "40010070075",
+"descricao": "PILHA ALCALINA AA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m177": {
+"codigo": "40010070076",
+"descricao": "PILHA ALCALINA AAA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m178": {
+"codigo": "184074",
+"descricao": "PINCEL ATOMICO AZUL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m179": {
+"codigo": "40020100030",
+"descricao": "PINCEL N° 1",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m180": {
+"codigo": "40020100032",
+"descricao": "PINCEL N° 2",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m181": {
+"codigo": "40020100034",
+"descricao": "PINCEL N° 3",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m182": {
+"codigo": "184097",
+"descricao": "PRANCHETA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m183": {
+"codigo": "40020100041",
+"descricao": "ROLO DE ESPUMA 15 CM",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m184": {
+"codigo": "40020100037",
+"descricao": "ROLO DE ESPUMA 5 CM",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m185": {
+"codigo": "40020100039",
+"descricao": "ROLO DE ESPUMA 9 CM",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m186": {
+"codigo": "40020100042",
+"descricao": "ROLO DE LÃ FIBRA SINTETICA 15cm",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m187": {
+"codigo": "40020100040",
+"descricao": "ROLO DE LÃ FIBRA SINTETICA 9cm",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m188": {
+"codigo": "640509",
+"descricao": "TECLADO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m189": {
+"codigo": "640510",
+"descricao": "TECLADO S/ FIO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m190": {
+"codigo": "120985",
+"descricao": "TESOURA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m191": {
+"codigo": "184079",
+"descricao": "TINTA PARA CARIMBO AZUL",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m192": {
+"codigo": "184078",
+"descricao": "TINTA PARA CARIMBO PRETO",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m193": {
+"codigo": "40110030003",
+"descricao": "TRENA (METRICA) 3m COM TRAVA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m194": {
+"codigo": "40110030002",
+"descricao": "TRENA (METRICA) 5 m COM TRAVA",
+"categoria": "Diversos",
+"local": "",
+"origem": "planilha"
+},
+"m195": {
+"codigo": "183040",
+"descricao": "ÁGUA SANITARIA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m196": {
+"codigo": "187652",
+"descricao": "ALCOOL 70% LIQUIDO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m197": {
+"codigo": "187648",
+"descricao": "ALCOOL EM GEL 70%",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m198": {
+"codigo": "183031",
+"descricao": "BALDE 10 L",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m199": {
+"codigo": "183117",
+"descricao": "BALDE 20 L",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m200": {
+"codigo": "6700116",
+"descricao": "BOM AR",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m201": {
+"codigo": "183438",
+"descricao": "CABO DE VASSOURA DE ALUMINIO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m202": {
+"codigo": "183118",
+"descricao": "DESEMGRAXANTE CLEAN NEUTRO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m203": {
+"codigo": "183119",
+"descricao": "DESEMGRAXANTE CLEAN PLUS",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m204": {
+"codigo": "183108",
+"descricao": "ECO GRAX PLUS",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m205": {
+"codigo": "40060050021",
+"descricao": "ESCOVA DE AÇO 3 FILEIRAS",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m206": {
+"codigo": "40060050022",
+"descricao": "ESCOVA DE AÇO 4 FILEIRAS",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m207": {
+"codigo": "40020100060",
+"descricao": "ÉSPATULA 80mm",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m208": {
+"codigo": "183107",
+"descricao": "FIBRA PARA LIMPEZA GERAL VERDE",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m209": {
+"codigo": "183106",
+"descricao": "FIBRA PARA LIMPEZA PESADA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m210": {
+"codigo": "804229",
+"descricao": "MANTAS ABSORVENTES DE ÓLEO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m211": {
+"codigo": "183125",
+"descricao": "FLANELA BRANCA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m212": {
+"codigo": "183199",
+"descricao": "FRASCO BORRIFADOR",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m213": {
+"codigo": "183029",
+"descricao": "GATILHO PARA BORRIFADOR",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m214": {
+"codigo": "183143",
+"descricao": "INSETISIDA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m215": {
+"codigo": "183105",
+"descricao": "MINI LOOK / SUPORTE P/ FIBRA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m216": {
+"codigo": "183127",
+"descricao": "PÁ DE LIXO COM CABO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m217": {
+"codigo": "183126",
+"descricao": "PANO DE CHÃO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m218": {
+"codigo": "183014",
+"descricao": "RODO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m219": {
+"codigo": "090206",
+"descricao": "HEXANO 20L",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m220": {
+"codigo": "183197",
+"descricao": "SACO PARA LIXO TRANSPARENTE 100L",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m221": {
+"codigo": "183020",
+"descricao": "SACO PARA LIXO PRETO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m222": {
+"codigo": "183079",
+"descricao": "VASSOURA DE PELO 30CM",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m223": {
+"codigo": "187720",
+"descricao": "VASSOURA DE PELO DE ANIMAL",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m224": {
+"codigo": "183140",
+"descricao": "VASSOURA DE PIAÇAVA",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m225": {
+"codigo": "183141",
+"descricao": "VEJA MULTIUSO",
+"categoria": "Limpeza",
+"local": "",
+"origem": "planilha"
+},
+"m226": {
+"codigo": "140721",
+"descricao": "ADESIVO HOT MELT (QTD 10.000)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m227": {
+"codigo": "90708",
+"descricao": "BAG PARA O MOINHO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m228": {
+"codigo": "804462",
+"descricao": "BAINHA DE FACA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m229": {
+"codigo": "140606",
+"descricao": "BULA PARA BOBINA CALANDRA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m230": {
+"codigo": "120913",
+"descricao": "CABO PARA FACA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m231": {
+"codigo": "134097",
+"descricao": "CAIXA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m232": {
+"codigo": "134099",
+"descricao": "CAIXA PARA SUCATA (CAIXA DE PAPELÃO)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m233": {
+"codigo": "120940",
+"descricao": "CHAIRA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m234": {
+"codigo": "090426",
+"descricao": "DESMOLDANTE PRE MOLDADO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m235": {
+"codigo": "090414",
+"descricao": "DESMOLDANTE EXTRUSÃO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m236": {
+"codigo": "90419",
+"descricao": "DESMOLDANTE MISTURA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m237": {
+"codigo": "120922",
+"descricao": "ESTILETE",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m238": {
+"codigo": "184746",
+"descricao": "ETIQUETA ADESIVA VERDE ESCURA REDONDA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m239": {
+"codigo": "149980",
+"descricao": "ETIQUETA (BY) BRANCA INSP/ (qnt. 500)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m240": {
+"codigo": "140921",
+"descricao": "ETIQUETA ADESIVA COD. DE BARRAS",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m241": {
+"codigo": "149975",
+"descricao": "ETIQUETA ADESIVA PARA ENSAIO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m242": {
+"codigo": "149998",
+"descricao": "ETIQUETA BRANCA - APROVADO/LIBERAÇÃO (QTD 3.000)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m243": {
+"codigo": "140942",
+"descricao": "ETIQUETA BRANCA CALANDRA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m244": {
+"codigo": "149985",
+"descricao": "ETIQUETA BRANCA LIBRACON",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m245": {
+"codigo": "140942",
+"descricao": "ETIQUETA CÓD BARRAS CAMELBACK (750)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m246": {
+"codigo": "149991",
+"descricao": "ETIQUETA DE RETRABALHO (VERMELHA C/ LILÁS - QNT. 1000)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m247": {
+"codigo": "149982",
+"descricao": "ETIQUETA INSP/ENSAIO EXTRUSORA (QTD 500)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m248": {
+"codigo": "149995",
+"descricao": "EITQUETA RECICLO AZUL",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m249": {
+"codigo": "149996",
+"descricao": "ETIQUETA MASTER - TARJA AMARELA (QTD 500)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m250": {
+"codigo": "149997",
+"descricao": "ETIQUETA MASTER (QTD 500)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m251": {
+"codigo": "140957",
+"descricao": "ETIQUETA PARA DESCARTE DE RESÍDUO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m252": {
+"codigo": "120933",
+"descricao": "FACA TRAMONTINA - caixa toda requisita 12",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m253": {
+"codigo": "40170041691",
+"descricao": "FACAS DA CALANDRA (QUADRADA)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m254": {
+"codigo": "113600",
+"descricao": "FILME LISO AZUL",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m255": {
+"codigo": "113666",
+"descricao": "FILME LISO BEGE",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m256": {
+"codigo": "119945",
+"descricao": "FILME PELICULA P/PALETIZAÇÃO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m257": {
+"codigo": "140812",
+"descricao": "FITA RIBOM",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m258": {
+"codigo": "144025",
+"descricao": "FITA TRANSFER (40M)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m259": {
+"codigo": "120943",
+"descricao": "LAMINA H 5",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m260": {
+"codigo": "120971",
+"descricao": "LAMINA PARA GARFO (SERRA TIP TRIMMER)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m261": {
+"codigo": "120960",
+"descricao": "LAMINA PARA ESTILETE - caixinha requisita 10",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m262": {
+"codigo": "40020010009",
+"descricao": "LIXA FOLHA DE FERRO (40)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m263": {
+"codigo": "40020010017",
+"descricao": "LIXA FOLHA DE FERRO (600)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m264": {
+"codigo": "120978",
+"descricao": "MICRO ESFERA ESPECIAL AG E AF (CÓD. UTILIZAÇÃO 120)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m265": {
+"codigo": "120844",
+"descricao": "PALETE DE MADEIRA (0,75x1 , 20x0 13 MISTO)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m266": {
+"codigo": "120840",
+"descricao": "PALETE DE MADEIRA (1,00x1,20 20x0 13 MISTO)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m267": {
+"codigo": "183197",
+"descricao": "SACO DE LIXO TRANSPARENTE 100 L",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m268": {
+"codigo": "142048",
+"descricao": "SACO EVA",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m269": {
+"codigo": "117080",
+"descricao": "SACO PÓ QUIMICO",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m270": {
+"codigo": "140750",
+"descricao": "TUCHO PAPELÃO 1500mmx140mm (QTD 66)",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m271": {
+"codigo": "120230",
+"descricao": "POLIMIL 300 PARA PM 230mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m272": {
+"codigo": "120250",
+"descricao": "POLIMIL 300 PARA PM 250mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m273": {
+"codigo": "120290",
+"descricao": "POLIMIL 300 PARA PM 290mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m274": {
+"codigo": "120346",
+"descricao": "POLIMIL 300 PARA PM 460mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m275": {
+"codigo": "120349",
+"descricao": "POLIMIL 300 PARA PM 490mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m276": {
+"codigo": "120351",
+"descricao": "POLIMIL 300 PARA PM 510mm",
+"categoria": "Embalagem",
+"local": "",
+"origem": "planilha"
+},
+"m277": {
+"codigo": "40020100134",
+"descricao": "ESMALTE SINTETICO COR PRETO CADILAC",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m278": {
+"codigo": "40020100093",
+"descricao": "SOLVENTE AGUARRAS",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m279": {
+"codigo": "40020100100",
+"descricao": "SOLVENTE TINNER ANJO",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m280": {
+"codigo": "40020100383",
+"descricao": "TINTA PU BRANCO MUNSELL N 9,5",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m281": {
+"codigo": "40130020167",
+"descricao": "TINTA AZUL SEGURANÇA PU (MOTOR, EXAUSTORES)",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m282": {
+"codigo": "40020100016",
+"descricao": "TINTA ESMALTE ALUMINIO ALTA TEMPERATURA",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m283": {
+"codigo": "40130020229",
+"descricao": "TINTA CINZA RAL ( PAINEIS)",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m284": {
+"codigo": "40130020197",
+"descricao": "TINTA LARANJA PU SEGURANÇA MUNSSEL",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m285": {
+"codigo": "40020100214",
+"descricao": "TINTA PU AMARELO SEGURANÇA",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m286": {
+"codigo": "40130020196",
+"descricao": "TINTA PU VERDE MAQUINA RAL",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m287": {
+"codigo": "40020100327",
+"descricao": "TINTA PU VERMELHO BOMBEIRO (TUBULAÇÕES)",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m288": {
+"codigo": "40140150109",
+"descricao": "TINTA VERDE INDUSTRIAL PU",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m289": {
+"codigo": "40020100215",
+"descricao": "DILUENTE",
+"categoria": "Pintura",
+"local": "",
+"origem": "planilha"
+},
+"m290": {
+"codigo": "50000000808",
+"descricao": "ARGAMASSA PARA PORCELANATO AC3",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m291": {
+"codigo": "40130020185",
+"descricao": "ARGAMASSA PARA PORCELANATO",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m292": {
+"codigo": "40130020205",
+"descricao": "CIMENTO CP II 32 DE 50KG",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m293": {
+"codigo": "40130020235",
+"descricao": "CIMENTO GRAUTE",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m294": {
+"codigo": "40130020173",
+"descricao": "REJUNTE CINZA PLATINA",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m295": {
+"codigo": "40020010161",
+"descricao": "PORTA MACIA EM MADEIRA MEDIDAS 60CM X 210CM",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m296": {
+"codigo": "50000007377",
+"descricao": "PORTA DIVISORIA BANHEIRO EM ALUMINIO 155X0,60X3CM",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m297": {
+"codigo": "50000006646",
+"descricao": "CAIXA PARA PORTA 60CM COM ALISAGEM 14X3X215CM",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+},
+"m298": {
+"codigo": "6700646",
+"descricao": "DUROMETRO COMPACTO DIGITAL TIPO A - GRADUCAO 0.5",
+"categoria": "Compra externa",
+"local": "",
+"origem": "planilha"
+}
+}
