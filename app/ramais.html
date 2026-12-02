@@ -1,0 +1,390 @@
+<title>Lista de Ramais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>
+  /* Layout: lista telefônica de uma coluna (máx. 760px) — busca fixa no topo, filtros por setor, cartões com o número em destaque, folha de cadastro */
+  :root {
+    --bg: #eef0f3;
+    --surface: #ffffff;
+    --ink: #161b24;
+    --muted: #5b6474;
+    --line: #d6dbe3;
+    --accent: #1f4fd1;
+    --accent-ink: #ffffff;
+    --soft: #e3eaff;
+    --tag: #f4e3b5;
+    --tag-ink: #5a4100;
+    --danger: #b42318;
+    --ok: #1d7a46;
+    --font-ui: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-num: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1218; --surface: #171c25; --ink: #e9edf3; --muted: #98a2b3; --line: #2a3140;
+      --accent: #7fa2ff; --accent-ink: #0b1230; --soft: #1c2a4d; --tag: #3d3215; --tag-ink: #f2d58a;
+      --danger: #ff8a80; --ok: #5fd394;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1218; --surface: #171c25; --ink: #e9edf3; --muted: #98a2b3; --line: #2a3140;
+    --accent: #7fa2ff; --accent-ink: #0b1230; --soft: #1c2a4d; --tag: #3d3215; --tag-ink: #f2d58a;
+    --danger: #ff8a80; --ok: #5fd394;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    color: var(--ink); font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 96px;
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 14px 10px; display: grid; gap: 10px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-family: var(--font-num); font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  .count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .searchbox { position: relative; }
+  .searchbox svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+  #q { width: 100%; padding: 14px 44px 14px 44px; font-size: 18px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); }
+  #q:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--soft); }
+  #clearQ { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--muted); font-size: 22px; width: 36px; height: 36px; border-radius: 8px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+  .chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .chip .n { opacity: .7; font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface); padding: 5px 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--soft); color: var(--accent); }
+
+  .notice { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+  .notice.err { color: var(--danger); }
+
+  ul.list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 8px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 14px; display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; }
+  .num { font-family: var(--font-num); font-weight: 700; font-size: 26px; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; line-height: 1; color: var(--accent); overflow-wrap: anywhere; }
+  .num.long { font-size: 19px; }
+  .who { min-width: 0; display: grid; gap: 3px; }
+  .name { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); }
+  .tag { background: var(--tag); color: var(--tag-ink); border-radius: 6px; padding: 1px 7px; font-weight: 600; font-size: 12.5px; }
+  mark { background: var(--soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+  .acts { display: flex; gap: 4px; }
+  .icon { border: 1px solid var(--line); background: none; border-radius: 9px; width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); }
+  .icon:hover { color: var(--accent); border-color: var(--accent); }
+  .icon.done { color: var(--ok); border-color: var(--ok); }
+
+  .empty { text-align: center; padding: 36px 16px; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
+  .empty strong { color: var(--ink); font-size: 17px; }
+
+  .fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 6; border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 14px 20px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 20px rgba(20, 40, 110, .28); display: flex; gap: 8px; align-items: center; }
+  .btn { border: 0; background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 11px 18px; font-weight: 700; }
+  .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+  .btn.danger { background: none; color: var(--danger); border: 1px solid var(--danger); }
+  .btn.danger.armed { background: var(--danger); color: var(--surface); }
+
+  .scrim { position: fixed; inset: 0; background: rgba(8, 12, 20, .45); z-index: 20; display: grid; align-items: end; justify-items: center; }
+  .sheet { background: var(--surface); width: min(560px, 100%); border-radius: 18px 18px 0 0; padding: 18px max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; max-height: 92vh; overflow-y: auto; }
+  @media (min-width: 640px) { .scrim { align-items: center; } .sheet { border-radius: 18px; } }
+  .sheet h2 { margin: 0; font-family: var(--font-num); font-size: 22px; font-weight: 800; }
+  .field { display: grid; gap: 4px; }
+  .field label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .field input { padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); font-size: 16px; }
+  .field input:focus { border-color: var(--accent); outline: none; }
+  .row2 { display: grid; grid-template-columns: 140px 1fr; gap: 10px; }
+  .row2 > * { min-width: 0; }
+  .warn { font-size: 14px; color: var(--tag-ink); background: var(--tag); border-radius: 8px; padding: 8px 10px; }
+  .formerr { font-size: 14px; color: var(--danger); }
+  .sheetacts { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+  .sheetacts .right { display: flex; gap: 8px; margin-left: auto; }
+
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); border-radius: 10px; padding: 9px 16px; font-size: 14px; font-weight: 600; z-index: 30; }
+
+  @media (max-width: 480px) {
+    .item { grid-template-columns: 74px 1fr auto; gap: 10px; padding-left: 12px; }
+    .num { font-size: 22px; } .num.long { font-size: 16px; }
+    .acts .edit { display: none; }
+    .row2 { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .item { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="head">
+      <h1>Ramais</h1>
+      <span class="count" id="count">Carregando…</span>
+    </div>
+    <div class="searchbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="q" type="search" placeholder="Nome, setor ou número…" autocomplete="off" aria-label="Buscar ramal">
+      <button id="clearQ" type="button" aria-label="Limpar busca" hidden>×</button>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por setor"></div>
+    <div class="tools">
+      <span id="shown"></span>
+      <div class="seg" role="group" aria-label="Ordenar">
+        <button type="button" id="sortName" aria-pressed="true">A–Z</button>
+        <button type="button" id="sortNum" aria-pressed="false">Número</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="status" class="notice" hidden></div>
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty" hidden></div>
+</div>
+
+<button class="fab" id="addBtn" type="button" hidden>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+  Novo ramal
+</button>
+
+<div class="scrim" id="scrim" hidden>
+  <form class="sheet" id="form" novalidate>
+    <h2 id="formTitle">Novo ramal</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="fNum">Ramal</label>
+        <input id="fNum" inputmode="numeric" autocomplete="off" placeholder="6720" required>
+      </div>
+      <div class="field">
+        <label for="fNome">Nome ou local</label>
+        <input id="fNome" autocomplete="off" placeholder="Ex.: Supervisão Mistura" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fSetor">Setor</label>
+      <input id="fSetor" list="setores" autocomplete="off" placeholder="Ex.: Mistura, PCP, TI">
+      <datalist id="setores"></datalist>
+    </div>
+    <div class="field">
+      <label for="fObs">Observação</label>
+      <input id="fObs" autocomplete="off" placeholder="Cargo, apelido, outro nome…">
+    </div>
+    <div class="warn" id="dupWarn" hidden></div>
+    <div class="formerr" id="formErr" hidden></div>
+    <div class="sheetacts">
+      <button type="button" class="btn danger" id="delBtn" hidden>Excluir</button>
+      <div class="right">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancelar</button>
+        <button type="submit" class="btn" id="saveBtn">Salvar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let col = null, rows = [], canWrite = false;
+  let filterSetor = "", sortBy = "name", editingId = null, delArmed = false, loaded = false;
+
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function highlight(text, terms) {
+    const t = String(text || "");
+    if (!terms.length) return esc(t);
+    const n = norm(t);
+    const marks = new Array(t.length).fill(false);
+    for (const term of terms) {
+      let i = n.indexOf(term);
+      while (term && i !== -1) { for (let k = i; k < i + term.length; k++) marks[k] = true; i = n.indexOf(term, i + term.length); }
+    }
+    // NFD normalization of single accented chars keeps length after stripping marks, so indexes align
+    let out = "", open = false;
+    for (let i = 0; i < t.length; i++) {
+      if (marks[i] && !open) { out += "<mark>"; open = true; }
+      if (!marks[i] && open) { out += "</mark>"; open = false; }
+      out += esc(t[i]);
+    }
+    return out + (open ? "</mark>" : "");
+  }
+
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 1800);
+  }
+
+  function setores() {
+    const m = new Map();
+    for (const r of rows) { const s = (r.setor || "").trim(); if (s) m.set(s, (m.get(s) || 0) + 1); }
+    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+  }
+
+  function renderChips() {
+    const list = setores();
+    if (filterSetor && !list.some(([s]) => s === filterSetor)) filterSetor = "";
+    const box = $("chips"); box.textContent = "";
+    const mk = (label, value, n) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", String(filterSetor === value));
+      b.textContent = label;
+      if (n != null) { const s = document.createElement("span"); s.className = "n"; s.textContent = n; b.appendChild(s); }
+      b.onclick = () => { filterSetor = filterSetor === value ? "" : value; renderChips(); renderList(); };
+      box.appendChild(b);
+    };
+    mk("Todos", "", rows.length);
+    for (const [s, n] of list) mk(s, s, n);
+    const dl = $("setores"); dl.textContent = "";
+    for (const [s] of list) { const o = document.createElement("option"); o.value = s; dl.appendChild(o); }
+  }
+
+  function renderList() {
+    const terms = norm($("q").value).split(/\s+/).filter(Boolean);
+    $("clearQ").hidden = !$("q").value;
+    let view = rows.filter((r) => {
+      if (filterSetor && (r.setor || "").trim() !== filterSetor) return false;
+      if (!terms.length) return true;
+      const hay = norm([r.numero, r.nome, r.setor, r.obs].join(" ")) + " " + String(r.numero || "").replace(/\D/g, "");
+      return terms.every((t) => hay.includes(t));
+    });
+    view.sort(sortBy === "num"
+      ? (a, b) => String(a.numero).localeCompare(String(b.numero), "pt-BR", { numeric: true })
+      : (a, b) => norm(a.nome).localeCompare(norm(b.nome), "pt-BR"));
+
+    const ul = $("list"); ul.textContent = "";
+    $("count").textContent = loaded ? rows.length + (rows.length === 1 ? " ramal" : " ramais") : "Carregando…";
+    $("shown").textContent = loaded && (terms.length || filterSetor) ? view.length + " encontrado" + (view.length === 1 ? "" : "s") : "";
+
+    for (const r of view) {
+      const li = document.createElement("li"); li.className = "item";
+      const numTxt = String(r.numero || "");
+      const meta = [];
+      if (r.setor) meta.push('<span class="tag">' + highlight(r.setor, terms) + "</span>");
+      if (r.obs) meta.push("<span>" + highlight(r.obs, terms) + "</span>");
+      li.innerHTML =
+        '<div class="num' + (numTxt.length > 5 ? " long" : "") + '">' + highlight(numTxt, terms) + "</div>" +
+        '<div class="who"><div class="name">' + highlight(r.nome, terms) + "</div>" +
+        (meta.length ? '<div class="meta">' + meta.join("") + "</div>" : "") + "</div>" +
+        '<div class="acts">' +
+          '<button type="button" class="icon copy" aria-label="Copiar ramal ' + esc(numTxt) + '" title="Copiar número"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg></button>' +
+          (canWrite ? '<button type="button" class="icon edit" aria-label="Editar ' + esc(r.nome) + '" title="Editar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>' : "") +
+        "</div>";
+      li.querySelector(".copy").onclick = (e) => copy(numTxt, e.currentTarget);
+      const ed = li.querySelector(".edit");
+      if (ed) ed.onclick = () => openForm(r);
+      if (canWrite) li.querySelector(".who").onclick = () => openForm(r);
+      ul.appendChild(li);
+    }
+
+    const empty = $("empty");
+    if (!loaded) { empty.hidden = true; return; }
+    if (!rows.length) {
+      empty.hidden = false;
+      empty.innerHTML = "<strong>Nenhum ramal cadastrado ainda</strong><span>" + (canWrite ? "Toque em <b>Novo ramal</b> para cadastrar o primeiro." : "Os ramais aparecem aqui assim que forem cadastrados.") + "</span>";
+    } else if (!view.length) {
+      empty.hidden = false;
+      empty.innerHTML = "<strong>Nada encontrado para “" + esc($("q").value || filterSetor) + "”</strong><span>Tente parte do nome, o setor ou os dígitos do ramal.</span>" +
+        (canWrite ? '<button type="button" class="btn" id="addFromSearch">Cadastrar este ramal</button>' : "");
+      const b = $("addFromSearch");
+      if (b) b.onclick = () => {
+        const v = $("q").value.trim();
+        openForm(null, /^\d[\d\s/-]*$/.test(v) ? { numero: v } : { nome: v, setor: filterSetor });
+      };
+    } else empty.hidden = true;
+  }
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 1200); toast("Ramal " + text + " copiado"); }
+    catch { toast("Ramal " + text); }
+  }
+
+  // ---------- formulário ----------
+  function checkDup() {
+    const n = $("fNum").value.replace(/\D/g, "");
+    const others = n ? rows.filter((r) => r.id !== editingId && String(r.numero).replace(/\D/g, "") === n) : [];
+    $("dupWarn").hidden = !others.length;
+    if (others.length) $("dupWarn").textContent = "O ramal " + $("fNum").value.trim() + " já está cadastrado para: " + others.map((r) => r.nome).join(", ") + ". Você pode salvar mesmo assim.";
+  }
+
+  function openForm(r, prefill) {
+    editingId = r ? r.id : null; delArmed = false;
+    const d = r || prefill || {};
+    $("formTitle").textContent = r ? "Editar ramal" : "Novo ramal";
+    $("fNum").value = d.numero || ""; $("fNome").value = d.nome || ""; $("fSetor").value = d.setor || (r ? "" : filterSetor); $("fObs").value = d.obs || "";
+    $("delBtn").hidden = !r; $("delBtn").textContent = "Excluir"; $("delBtn").classList.remove("armed");
+    $("formErr").hidden = true; $("saveBtn").disabled = false;
+    checkDup();
+    $("scrim").hidden = false;
+    setTimeout(() => (d.numero ? $("fNome") : $("fNum")).focus(), 30);
+  }
+  function closeForm() { $("scrim").hidden = true; editingId = null; }
+
+  $("fNum").addEventListener("input", checkDup);
+  $("cancelBtn").onclick = closeForm;
+  $("scrim").addEventListener("click", (e) => { if (e.target === $("scrim")) closeForm(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("scrim").hidden) closeForm();
+    if (e.key === "/" && document.activeElement !== $("q") && $("scrim").hidden) { e.preventDefault(); $("q").focus(); }
+  });
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = { numero: $("fNum").value.trim(), nome: $("fNome").value.trim(), setor: $("fSetor").value.trim(), obs: $("fObs").value.trim() };
+    if (!data.numero || !data.nome) { $("formErr").textContent = "Preencha o ramal e o nome."; $("formErr").hidden = false; return; }
+    $("saveBtn").disabled = true;
+    try {
+      if (editingId) await col.doc(editingId).update({ ...data, atualizadoEm: new Date().toISOString() });
+      else await col.add({ ...data, criadoEm: new Date().toISOString() });
+      closeForm(); toast(editingId === null ? "Ramal salvo" : "Ramal atualizado");
+    } catch (err) {
+      $("formErr").textContent = "Não foi possível salvar (" + (err && err.code || "erro") + "). Verifique se você tem permissão de edição nesta página.";
+      $("formErr").hidden = false; $("saveBtn").disabled = false;
+    }
+  });
+
+  $("delBtn").onclick = async () => {
+    if (!delArmed) { delArmed = true; $("delBtn").textContent = "Confirmar exclusão"; $("delBtn").classList.add("armed"); return; }
+    try { await col.doc(editingId).delete(); closeForm(); toast("Ramal excluído"); }
+    catch (err) { $("formErr").textContent = "Não foi possível excluir (" + (err && err.code || "erro") + ")."; $("formErr").hidden = false; }
+  };
+
+  // ---------- busca / ordenação ----------
+  $("q").addEventListener("input", renderList);
+  $("clearQ").onclick = () => { $("q").value = ""; $("q").focus(); renderList(); };
+  $("sortName").onclick = () => { sortBy = "name"; $("sortName").setAttribute("aria-pressed", "true"); $("sortNum").setAttribute("aria-pressed", "false"); renderList(); };
+  $("sortNum").onclick = () => { sortBy = "num"; $("sortNum").setAttribute("aria-pressed", "true"); $("sortName").setAttribute("aria-pressed", "false"); renderList(); };
+  $("addBtn").onclick = () => openForm(null);
+
+  function status(msg, err) { const s = $("status"); s.hidden = !msg; s.textContent = msg || ""; s.classList.toggle("err", !!err); }
+
+  // ---------- dados ----------
+  async function init() {
+    renderList();
+    const db = await claude.use("db");
+    if (!db) { status("Entre com sua conta claude.ai para ver e cadastrar os ramais."); loaded = true; renderList(); return; }
+    const user = await claude.use("user");
+    canWrite = user ? (await user.can("data.write")) !== false : true;
+    $("addBtn").hidden = !canWrite;
+    col = db.collection("ramais");
+    const timer = setTimeout(() => { if (!loaded) status("A lista ainda não respondeu. Verifique sua conexão; ela aparece sozinha quando voltar."); }, 10000);
+    col.onSnapshot((snap) => {
+      rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (!snap.metadata.fromCache) { loaded = true; clearTimeout(timer); status(""); }
+      else if (rows.length) loaded = true;
+      renderChips(); renderList();
+    }, (err) => {
+      clearTimeout(timer); loaded = true;
+      status("Não foi possível carregar os ramais (" + (err && err.code || "erro") + "). Recarregue a página.", true);
+      renderList();
+    });
+  }
+
+  if (window.claude && claude.use) init();
+  else { loaded = true; status("Abra esta página pelo link do claude.ai."); renderList(); }
+  setTimeout(() => { try { if (matchMedia("(min-width: 640px)").matches) $("q").focus(); } catch {} }, 50);
+})();
+</script>
