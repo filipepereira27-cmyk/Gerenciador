@@ -35,6 +35,7 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { background: var(--bg); }
   body {
     color: var(--ink); font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
@@ -385,6 +386,5 @@
 
   if (window.claude && claude.use) init();
   else { loaded = true; status("Abra esta página pelo link do claude.ai."); renderList(); }
-  setTimeout(() => { try { if (matchMedia("(min-width: 640px)").matches) $("q").focus(); } catch {} }, 50);
 })();
 </script>
